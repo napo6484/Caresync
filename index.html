@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPSTONE PROJECT - Take Control of Your Health</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f0f7f4;color:#222}
+  header{background:#0e7a5f;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  header h1{font-size:22px} header p{font-size:13px;opacity:.9}
+  .container{max-width:1000px;margin:auto;padding:20px}
+  .welcome{background:#fff;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .welcome h2{color:#0e7a5f} .welcome p{margin-top:6px;color:#555}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+  .stat{background:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .stat b{font-size:28px;color:#0e7a5f;display:block} .stat span{color:#666;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .card h3{margin-bottom:12px;color:#0e7a5f}
+  label{display:block;margin:10px 0 5px;font-weight:bold;font-size:14px}
+  input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+  button{width:100%;padding:12px;border:none;border-radius:8px;background:#0e7a5f;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin-top:14px}
+  button.secondary{background:#eef6f3;color:#0e7a5f;border:1px solid #0e7a5f}
+  .med-item,.sym-item{background:#f8fbf9;border:1px solid #e2eee8;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .med-item small,.sym-item small{color:#666}
+  .badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+  .taken{background:#d4edda;color:#155724} .pending{background:#fff3cd;color:#856404}
+  .del{background:#ffeded;color:#c00;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;width:auto}
+  .progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
+  .progress div{height:100%;background:#0e7a5f;width:0%;transition:.4s}
+  @media(max-width:700px){.grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div><h1>💊 CAPSTONE PROJECT</h1><p>Take control of your health routines</p></div>
+  <div id="todayDate"></div>
+</header>
+
+<div class="container">
+  <div class="welcome">
+    <h2>Hello, <span id="userName">Nelson</span> 👋</h2>
+    <p>Track your medication, log symptoms, and prepare for your next doctor visit - all in one place.</p>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <input id="nameInput" placeholder="Enter your name" style="flex:1">
+      <button onclick="saveName()" style="width:auto;padding:11px 18px;margin:0">Save Name</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="totalMeds">0</b><span>Total Medications</span></div>
+    <div class="stat"><b id="takenCount">0</b><span>Taken Today</span></div>
+    <div class="stat"><b id="adherence">0%</b><span>Adherence This Week</span></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>Your Adherence</h3>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="progressText" style="color:#555;font-size:14px">Add a medication to start tracking.</p>
+  </div>
+
+  <div class="grid">
+    <!-- ADD MEDICATION -->
+    <div class="card">
+      <h3>➕ Add Medication</h3>
+      <label>Medicine Name</label><input id="medName" placeholder="e.g. Paracetamol">
+      <label>Dose</label><input id="medDose" placeholder="e.g. 500mg - 1 tablet">
+      <label>Time</label><input id="medTime" type="time" value="08:00">
+      <label>Frequency</label>
+      <select id="medFreq"><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>When needed</option></select>
+      <button onclick="addMedication()">Save Medication</button>
+      <button class="secondary" onclick="document.getElementById('medName').value='Vitamin C';document.getElementById('medDose').value='1000mg - 1 tablet'">Try Example: Vitamin C</button>
+    </div>
+
+    <!-- LOG SYMPTOM -->
+    <div class="card">
+      <h3>🩺 Log Symptom</h3>
+      <label>What symptom?</label>
+      <select id="symName"><option>Headache</option><option>Fever</option><option>Cough</option><option>Stomach Pain</option><option>Dizziness</option><option>Other</option></select>
+      <label>How bad? (1 = mild, 10 = severe)</label><input id="symLevel" type="range" min="1" max="10" value="5" oninput="document.getElementById('levelVal').innerText=this.value"><span>Level: <b id="levelVal">5</b>/10</span>
+      <label>Note for Doctor</label><textarea id="symNote" rows="2" placeholder="e.g. Started after lunch, feeling weak"></textarea>
+      <button onclick="addSymptom()">Log Symptom</button>
+      <button class="secondary" onclick="generateDoctorSummary()">Generate Doctor Summary</button>
+      <p id="doctorSummary" style="margin-top:12px;background:#fffbe6;padding:12px;border-radius:8px;font-size:14px;display:none"></p>
+    </div>
+
+    <!-- TODAY'S MEDS -->
+    <div class="card">
+      <h3>📋 Today's Medications</h3>
+      <div id="medList"><p style="color:#777">No medications yet. Add one above.</p></div>
+    </div>
+
+    <!-- SYMPTOM HISTORY -->
+    <div class="card">
+      <h3>📈 Symptom History - For Doctor Visit</h3>
+      <div id="symList"><p style="color:#777">No symptoms logged yet.</p></div>
+      <button class="secondary" onclick="clearAll()">Clear All Data</button>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin:25px;color:#888;font-size:13px">CapStone MVP • Built for Capstone Group 2 • Healthcare Technology • Frontend: HTML, CSS, JavaScript • Backend Ready: Fetch API</p>
+</div>
+
+<script>
+// --- BACKEND INTEGRATION READY ---
+// When backend is ready, replace localStorage with:
+// fetch('/api/medications').then(r=>r.json()).then(data=>{ medications=data; render(); })
+// fetch('/api/medications', {method:'POST', body: JSON.stringify(med)})
+
+let medications = JSON.parse(localStorage.getItem('healthpal_meds') || '[]');
+let symptoms = JSON.parse(localStorage.getItem('healthpal_symptoms') || '[]');
+let takenToday = JSON.parse(localStorage.getItem('healthpal_taken') || '[]');
+
+document.getElementById('todayDate').innerText = new Date().toDateString();
+document.getElementById('userName').innerText = localStorage.getItem('healthpal_name') || 'Napo';
+
+function saveName(){
+  const n = document.getElementById('nameInput').value.trim();
+  if(!n) return alert('Enter your name');
+  localStorage.setItem('healthpal_name', n);
+  document.getElementById('userName').innerText = n;
+  alert('Saved! Welcome ' + n);
+}
+
+function addMedication(){
+  const name=document.getElementById('medName').value.trim();
+  const dose=document.getElementById('medDose').value.trim();
+  const time=document.getElementById('medTime').value;
+  const freq=document.getElementById('medFreq').value;
+  if(!name || !dose) return alert('Please enter medicine name and dose');
+  medications.push({id:Date.now(), name, dose, time, freq});
+  localStorage.setItem('healthpal_meds', JSON.stringify(medications));
+  document.getElementById('medName').value=''; document.getElementById('medDose').value='';
+  render(); alert(name + ' added!');
+}
+
+function addSymptom(){
+  const name=document.getElementById('symName').value;
+  const level=document.getElementById('symLevel').value;
+  const note=document.getElementById('symNote').value.trim();
+  symptoms.unshift({id:Date.now(), name, level, note, date:new Date().toLocaleDateString()});
+  localStorage.setItem('healthpal_symptoms', JSON.stringify(symptoms));
+  document.getElementById('symNote').value='';
+  render(); alert('Symptom logged!');
+}
+
+function toggleTaken(id, btn){
+  if(takenToday.includes(id)){ takenToday = takenToday.filter(x=>x!==id); }
+  else { takenToday.push(id); alert('Great! Marked as taken. Keep it up!'); }
+  localStorage.setItem('healthpal_taken', JSON.stringify(takenToday));
+  render();
+}
+
+function deleteMed(id){
+  medications = medications.filter(m=>m.id!==id);
+  localStorage.setItem('healthpal_meds', JSON.stringify(medications)); render();
+}
+function deleteSym(id){
+  symptoms = symptoms.filter(s=>s.id!==id);
+  localStorage.setItem('healthpal_symptoms', JSON.stringify(symptoms)); render();
+}
+
+function generateDoctorSummary(){
+  if(symptoms.length===0) return alert('Log a symptom first');
+  const name = localStorage.getItem('healthpal_name') || 'Patient';
+  let text = `Doctor Summary for ${name} - ${new Date().toDateString()}<br><br>`;
+  text += `Medications: ${medications.map(m=>m.name+' '+m.dose).join(', ') || 'None'}<br><br>`;
+  text += `Recent Symptoms:<br>` + symptoms.slice(0,3).map(s=>`- ${s.name} (Severity ${s.level}/10) on ${s.date} - ${s.note || 'No note'}`).join('<br>');
+  text += `<br><br>Copy this and show it to your doctor.`;
+  const el=document.getElementById('doctorSummary'); el.innerHTML=text; el.style.display='block';
+}
+
+function clearAll(){
+  if(!confirm('Clear all?')) return;
+  localStorage.clear(); medications=[]; symptoms=[]; takenToday=[]; render();
+}
+
+function render(){
+  const medList=document.getElementById('medList');
+  const symList=document.getElementById('symList');
+  document.getElementById('totalMeds').innerText = medications.length;
+  document.getElementById('takenCount').innerText = takenToday.length;
+  let perc = medications.length ? Math.round((takenToday.length/medications.length)*100) : 0;
+  document.getElementById('adherence').innerText = perc+'%';
+  document.getElementById('progressBar').style.width = perc+'%';
+  document.getElementById('progressText').innerText = perc===100 ? 'Excellent! You took all your medicines today.' : `You have taken ${takenToday.length} of ${medications.length} medicines today.`;
+
+  medList.innerHTML = medications.length ? medications.map(m=>{
+    const isTaken = takenToday.includes(m.id);
+    return `<div class="med-item"><div><b>${m.name}</b><br><small>${m.dose} • ${m.time} • ${m.freq}</small></div><div style="display:flex;gap:8px;align-items:center"><span class="badge ${isTaken?'taken':'pending'}">${isTaken?'Taken ✓':'Pending'}</span><button onclick="toggleTaken(${m.id})" style="width:auto;margin:0;padding:8px 12px">${isTaken?'Undo':'Take'}</button><button class="del" onclick="deleteMed(${m.id})">✕</button></div></div>`
+  }).join('') : '<p style="color:#777">No medications yet.</p>';
+
+  symList.innerHTML = symptoms.length ? symptoms.map(s=>{
+    return `<div class="sym-item"><div><b>${s.name} - ${s.level}/10</b><br><small>${s.date} • ${s.note || 'No note'}</small></div><button class="del" onclick="deleteSym(${s.id})">✕</button></div>`
+  }).join('') : '<p style="color:#777">No symptoms logged yet.</p>';
+}
+render();
+</script>
+</body>
+</html>
