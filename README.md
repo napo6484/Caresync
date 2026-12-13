@@ -42,7 +42,7 @@ HealthPal is an MVP web app that lets users:
 3. No installation needed - works offline
 
 ## 🔗 Live Demo
-https://napo6484.github.io/healthpal/
+https://napo6484.github.io/HealthPal/
 
 ## 👥 Team - Group 2
 - **Frontend Developer:** Moses Kwasi - Dashboards & Input Forms
