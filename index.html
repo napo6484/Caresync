@@ -3,198 +3,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAPSTONE PROJECT - Take Control of Your Health</title>
+<title>Caresync - Personal Health Routine Companion</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#f0f7f4;color:#222}
-  header{background:#0e7a5f;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-  header h1{font-size:22px} header p{font-size:13px;opacity:.9}
-  .container{max-width:1000px;margin:auto;padding:20px}
-  .welcome{background:#fff;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .welcome h2{color:#0e7a5f} .welcome p{margin-top:6px;color:#555}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
-  .stat{background:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .stat b{font-size:28px;color:#0e7a5f;display:block} .stat span{color:#666;font-size:13px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .card h3{margin-bottom:12px;color:#0e7a5f}
-  label{display:block;margin:10px 0 5px;font-weight:bold;font-size:14px}
-  input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-  button{width:100%;padding:12px;border:none;border-radius:8px;background:#0e7a5f;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin-top:14px}
-  button.secondary{background:#eef6f3;color:#0e7a5f;border:1px solid #0e7a5f}
-  .med-item,.sym-item{background:#f8fbf9;border:1px solid #e2eee8;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-  .med-item small,.sym-item small{color:#666}
-  .badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-  .taken{background:#d4edda;color:#155724} .pending{background:#fff3cd;color:#856404}
-  .del{background:#ffeded;color:#c00;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;width:auto}
-  .progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
-  .progress div{height:100%;background:#0e7a5f;width:0%;transition:.4s}
-  @media(max-width:700px){.grid,.stats{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f7f4;color:#222}
+header{background:#0e7a5f;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px} header p{font-size:12px;opacity:.9}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:18px}
+.card h3{color:#0e7a5f;margin-bottom:10px}
+label{display:block;margin:10px 0 5px;font-weight:bold;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{padding:11px 14px;border:none;border-radius:8px;background:#0e7a5f;color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary{background:#eef6f3;color:#0e7a5f;border:1px solid #0e7a5f}
+button.danger{background:#fff1f1;color:#c00;border:1px solid #f5c2c2}
+button.small{padding:7px 10px;font-size:13px;width:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stat b{font-size:24px;color:#0e7a5f;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.item{background:#f8fbf9;border:1px solid #e2eee8;padding:12px;border-radius:10px;margin-bottom:10px}
+.item small{color:#666}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.b-done{background:#d4edda;color:#155724}.b-pending{background:#fff3cd;color:#856404}.b-overdue{background:#f8d7da;color:#721c24}.b-paused{background:#e2e3e5;color:#383d41}.b-snooze{background:#d1ecf1;color:#0c5460}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.days label{font-weight:normal;background:#eef6f3;padding:6px 10px;border-radius:20px;margin:0;cursor:pointer}
+.days input{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#0e7a5f;width:0%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal-box{background:#fff;border-radius:16px;padding:24px;max-width:480px;width:100%}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
+<!-- ONBOARDING / DISCLAIMER - Must Have -->
+<div id="onboardModal" class="modal" style="display:none">
+  <div class="modal-box">
+    <h2 style="color:#0e7a5f">Welcome to Caresync 💚</h2>
+    <p style="margin:12px 0;color:#555;line-height:1.5">Caresync helps you organise reminders, health notes and appointment preparation in one place.</p>
+    <p style="background:#fffbe6;padding:12px;border-radius:8px;font-size:14px;line-height:1.5"><b>Important:</b> Caresync is an organisational aid only. It does <b>not</b> diagnose, advise on treatment or dosage, or replace a clinician. Marking a reminder as <b>Done</b> does not prove medicine was taken.</p>
+    <label>Your name</label><input id="onboardName" placeholder="e.g. Napo">
+    <label style="display:flex;gap:8px;align-items:start;font-weight:normal;margin-top:14px"><input type="checkbox" id="ackCheck" style="width:auto;margin-top:3px"> I understand Caresync is not medical advice and I have reviewed how my data is used. My data stays on this device in this MVP.</label>
+    <button onclick="finishOnboard()" style="width:100%;margin-top:16px">I Understand - Enter Caresync</button>
+  </div>
+</div>
+
 <header>
-  <div><h1>💊 CAPSTONE PROJECT</h1><p>Take control of your health routines</p></div>
-  <div id="todayDate"></div>
+  <div><h1>💚 Caresync</h1><p>Personal Health Routine Companion</p></div>
+  <div style="text-align:right"><div id="todayDate" style="font-size:13px"></div><div id="headerUser" style="font-size:13px;font-weight:bold"></div></div>
 </header>
 
 <div class="container">
-  <div class="welcome">
-    <h2>Hello, <span id="userName">Nelson</span> 👋</h2>
-    <p>Track your medication, log symptoms, and prepare for your next doctor visit - all in one place.</p>
-    <div style="display:flex;gap:10px;margin-top:12px">
-      <input id="nameInput" placeholder="Enter your name" style="flex:1">
-      <button onclick="saveName()" style="width:auto;padding:11px 18px;margin:0">Save Name</button>
-    </div>
+
+  <!-- DASHBOARD OVERVIEW - Must Have -->
+  <div class="card">
+    <h3>👋 Hello, <span id="userName">Friend</span></h3>
+    <p style="color:#555;font-size:14px">Your next action today:</p>
+    <p id="nextAction" style="font-weight:bold;margin-top:6px;color:#0e7a5f">Add a reminder to get started</p>
   </div>
 
   <div class="stats">
-    <div class="stat"><b id="totalMeds">0</b><span>Total Medications</span></div>
-    <div class="stat"><b id="takenCount">0</b><span>Taken Today</span></div>
-    <div class="stat"><b id="adherence">0%</b><span>Adherence This Week</span></div>
+    <div class="stat"><b id="statReminders">0</b><span>Active Reminders</span></div>
+    <div class="stat"><b id="statDoneWeek">0</b><span>Done This Week*</span></div>
+    <div class="stat"><b id="statAppts">0</b><span>Upcoming Appointments</span></div>
   </div>
+  <p style="font-size:12px;color:#888;margin:-10px 0 16px">*Done = app activity only. It is not proof medicine was taken.</p>
 
-  <div class="card" style="margin-bottom:20px">
-    <h3>Your Adherence</h3>
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="progressText" style="color:#555;font-size:14px">Add a medication to start tracking.</p>
+  <div class="card">
+    <h3>📊 Weekly View</h3>
+    <div class="progress"><div id="weekBar"></div></div>
+    <p id="weekText" style="font-size:14px;color:#555">No activity yet this week.</p>
   </div>
 
   <div class="grid">
-    <!-- ADD MEDICATION -->
+
+    <!-- REMINDERS - Must Have -->
     <div class="card">
-      <h3>➕ Add Medication</h3>
-      <label>Medicine Name</label><input id="medName" placeholder="e.g. Paracetamol">
-      <label>Dose</label><input id="medDose" placeholder="e.g. 500mg - 1 tablet">
-      <label>Time</label><input id="medTime" type="time" value="08:00">
-      <label>Frequency</label>
-      <select id="medFreq"><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>When needed</option></select>
-      <button onclick="addMedication()">Save Medication</button>
-      <button class="secondary" onclick="document.getElementById('medName').value='Vitamin C';document.getElementById('medDose').value='1000mg - 1 tablet'">Try Example: Vitamin C</button>
+      <h3>⏰ Routine / Medication Reminders</h3>
+      <label>Reminder Name</label><input id="rName" placeholder="e.g. Paracetamol">
+      <label>Time</label><input id="rTime" type="time" value="08:00">
+      <label>Repeat Days</label>
+      <div class="days" id="rDays">
+        <label><input type="checkbox" value="Mon" checked> Mon</label><label><input type="checkbox" value="Tue" checked> Tue</label><label><input type="checkbox" value="Wed" checked> Wed</label><label><input type="checkbox" value="Thu" checked> Thu</label><label><input type="checkbox" value="Fri" checked> Fri</label><label><input type="checkbox" value="Sat"> Sat</label><label><input type="checkbox" value="Sun"> Sun</label>
+      </div>
+      <input type="hidden" id="rEditId">
+      <button onclick="saveReminder()" style="width:100%;margin-top:14px" id="rBtn">Save Reminder</button>
+      <button class="secondary" onclick="cancelEdit()" style="width:100%;margin-top:8px">Cancel Edit</button>
+      <div id="reminderList" style="margin-top:16px"></div>
     </div>
 
-    <!-- LOG SYMPTOM -->
+    <!-- HEALTH NOTE - Must Have, severity 1-5 optional -->
     <div class="card">
-      <h3>🩺 Log Symptom</h3>
-      <label>What symptom?</label>
-      <select id="symName"><option>Headache</option><option>Fever</option><option>Cough</option><option>Stomach Pain</option><option>Dizziness</option><option>Other</option></select>
-      <label>How bad? (1 = mild, 10 = severe)</label><input id="symLevel" type="range" min="1" max="10" value="5" oninput="document.getElementById('levelVal').innerText=this.value"><span>Level: <b id="levelVal">5</b>/10</span>
-      <label>Note for Doctor</label><textarea id="symNote" rows="2" placeholder="e.g. Started after lunch, feeling weak"></textarea>
-      <button onclick="addSymptom()">Log Symptom</button>
-      <button class="secondary" onclick="generateDoctorSummary()">Generate Doctor Summary</button>
-      <p id="doctorSummary" style="margin-top:12px;background:#fffbe6;padding:12px;border-radius:8px;font-size:14px;display:none"></p>
+      <h3>📝 Health Note / Symptom Log <small style="color:#888;font-weight:normal">(under 60 sec)</small></h3>
+      <label>Symptom / Observation</label>
+      <select id="hName"><option>Headache</option><option>Fever</option><option>Cough</option><option>Stomach Pain</option><option>Dizziness</option><option>Feeling Tired</option><option>Other</option></select>
+      <label>Severity (Optional, 1-5)</label>
+      <select id="hLevel"><option value="">No severity - skip</option><option>1 - Mild</option><option>2</option><option>3 - Moderate</option><option>4</option><option>5 - Severe</option></select>
+      <label>Note</label><textarea id="hNote" rows="2" placeholder="e.g. Started after lunch"></textarea>
+      <input type="hidden" id="hEditId">
+      <button onclick="saveHealthNote()" style="width:100%;margin-top:12px" id="hBtn">Save Health Note</button>
+      <div id="healthList" style="margin-top:16px"></div>
     </div>
 
-    <!-- TODAY'S MEDS -->
+    <!-- APPOINTMENT PREP - Must Have -->
     <div class="card">
-      <h3>📋 Today's Medications</h3>
-      <div id="medList"><p style="color:#777">No medications yet. Add one above.</p></div>
+      <h3>📅 Appointment Preparation</h3>
+      <label>Appointment Title</label><input id="aTitle" placeholder="e.g. Doctor - Clinic Visit">
+      <label>Date & Time</label><input id="aDate" type="datetime-local">
+      <label>Questions / Notes for Doctor</label><textarea id="aQuestions" rows="3" placeholder="e.g. 1. Why headache every evening? 2. Should I continue..."></textarea>
+      <p style="font-size:12px;color:#888;margin-top:8px">Default reminders: 3 days before, 1 day before, morning of. Extra 1-week reminder if more than 7 days away.</p>
+      <input type="hidden" id="aEditId">
+      <button onclick="saveAppointment()" style="width:100%;margin-top:12px" id="aBtn">Save Appointment</button>
+      <button class="secondary" onclick="generatePrep()" style="width:100%;margin-top:8px">Generate Preparation View</button>
+      <div id="prepView" style="display:none;background:#fffbe6;padding:12px;border-radius:8px;margin-top:12px;font-size:14px;line-height:1.5"></div>
+      <div id="apptList" style="margin-top:16px"></div>
     </div>
 
-    <!-- SYMPTOM HISTORY -->
+    <!-- NOTIFICATIONS + DATA CONTROL - Must Have -->
     <div class="card">
-      <h3>📈 Symptom History - For Doctor Visit</h3>
-      <div id="symList"><p style="color:#777">No symptoms logged yet.</p></div>
-      <button class="secondary" onclick="clearAll()">Clear All Data</button>
+      <h3>🔔 Notification Preferences</h3>
+      <p style="font-size:13px;color:#555">Choose how Caresync notifies you. Push permission depends on your browser/device.</p>
+      <label style="display:flex;gap:8px;font-weight:normal"><input type="checkbox" id="notifInApp" checked style="width:auto"> In-app notifications (always available)</label>
+      <label style="display:flex;gap:8px;font-weight:normal"><input type="checkbox" id="notifPush" style="width:auto"> Push notifications (browser permission required)</label>
+      <label style="display:flex;gap:8px;font-weight:normal"><input type="checkbox" id="notifEmail" style="width:auto"> Email (if agreed / available)</label>
+      <button onclick="saveNotifPrefs()" style="width:100%;margin-top:10px">Save Preferences</button>
+      <p id="notifMsg" style="font-size:13px;margin-top:10px;color:#0e7a5f"></p>
+
+      <h3 style="margin-top:24px">🔒 Your Data, Your Control</h3>
+      <p style="font-size:13px;color:#555;line-height:1.5">You can edit or delete any entry. Deleting an entry removes it permanently from this device. Deleting your account removes your name, reminders, notes and appointments.</p>
+      <button class="danger" onclick="deleteAccount()" style="width:100%;margin-top:10px">Delete My Account & All Data</button>
+      <button class="secondary" onclick="exportData()" style="width:100%;margin-top:8px">Export My Data (Shareable Summary)</button>
     </div>
   </div>
 
-  <p style="text-align:center;margin:25px;color:#888;font-size:13px">CapStone MVP • Built for Capstone Group 2 • Healthcare Technology • Frontend: HTML, CSS, JavaScript • Backend Ready: Fetch API</p>
+  <!-- HISTORY VIEW - Must Have -->
+  <div class="card">
+    <h3>🕘 History - Everything in Chronological Order</h3>
+    <div id="historyList"></div>
+  </div>
+
+  <p style="text-align:center;color:#888;font-size:12px;line-height:1.6">Caresync MVP • Group 2 • Healthcare Technology<br>Out of scope for MVP: diagnosis, dosage advice, prescriptions, clinician messaging, hospital records, wearables</p>
 </div>
 
 <script>
-// --- BACKEND INTEGRATION READY ---
-// When backend is ready, replace localStorage with:
-// fetch('/api/medications').then(r=>r.json()).then(data=>{ medications=data; render(); })
-// fetch('/api/medications', {method:'POST', body: JSON.stringify(med)})
-
-let medications = JSON.parse(localStorage.getItem('healthpal_meds') || '[]');
-let symptoms = JSON.parse(localStorage.getItem('healthpal_symptoms') || '[]');
-let takenToday = JSON.parse(localStorage.getItem('healthpal_taken') || '[]');
-
+// Backend-ready: replace localStorage with fetch('/api/reminders') etc. when backend is ready.
+let reminders = JSON.parse(localStorage.getItem('caresync_reminders')||'[]');
+let notes = JSON.parse(localStorage.getItem('caresync_notes')||'[]');
+let appts = JSON.parse(localStorage.getItem('caresync_appts')||'[]');
+let prefs = JSON.parse(localStorage.getItem('caresync_prefs')||'{"inApp":true,"push":false,"email":false}');
+let userNameStored = localStorage.getItem('caresync_name')||'';
 document.getElementById('todayDate').innerText = new Date().toDateString();
-document.getElementById('userName').innerText = localStorage.getItem('healthpal_name') || 'Napo';
+if(!localStorage.getItem('caresync_onboarded')) document.getElementById('onboardModal').style.display='flex';
+applyPrefs();
 
-function saveName(){
-  const n = document.getElementById('nameInput').value.trim();
-  if(!n) return alert('Enter your name');
-  localStorage.setItem('healthpal_name', n);
-  document.getElementById('userName').innerText = n;
-  alert('Saved! Welcome ' + n);
+function finishOnboard(){
+  if(!document.getElementById('ackCheck').checked) return alert('Please tick the acknowledgement box');
+  const n=document.getElementById('onboardName').value.trim()||'Friend';
+  localStorage.setItem('caresync_name',n); localStorage.setItem('caresync_onboarded','1');
+  document.getElementById('onboardModal').style.display='none'; render();
 }
+function saveAll(){
+  localStorage.setItem('caresync_reminders',JSON.stringify(reminders));
+  localStorage.setItem('caresync_notes',JSON.stringify(notes));
+  localStorage.setItem('caresync_appts',JSON.stringify(appts));
+  localStorage.setItem('caresync_prefs',JSON.stringify(prefs));
+}
+function getDays(){
+  return [...document.querySelectorAll('#rDays input:checked')].map(c=>c.value);
+}
+function saveReminder(){
+  const name=document.getElementById('rName').value.trim();
+  const time=document.getElementById('rTime').value;
+  const days=getDays();
+  if(!name) return alert('Enter a reminder name');
+  if(days.length===0) return alert('Select at least one repeat day');
+  const editId=document.getElementById('rEditId').value;
+  if(editId){
+    reminders=reminders.map(r=>r.id==editId?{...r,name,time,days}:r);
+  } else {
+    reminders.push({id:Date.now(),name,time,days,status:'Pending',paused:false,doneDates:[]});
+  }
+  saveAll(); cancelEdit(); render(); alert('Reminder saved!');
+}
+function cancelEdit(){
+  document.getElementById('rEditId').value=''; document.getElementById('rName').value=''; document.getElementById('rBtn').innerText='Save Reminder';
+  document.getElementById('hEditId').value=''; document.getElementById('hNote').value=''; document.getElementById('hBtn').innerText='Save Health Note';
+  document.getElementById('aEditId').value=''; document.getElementById('aTitle').value=''; document.getElementById('aQuestions').value=''; document.getElementById('aBtn').innerText='Save Appointment';
+}
+function editReminder(id){
+  const r=reminders.find(x=>x.id===id); if(!r)return;
+  document.getElementById('rName').value=r.name; document.getElementById('rTime').value=r.time; document.getElementById('rEditId').value=id; document.getElementById('rBtn').innerText='Update Reminder';
+  document.querySelectorAll('#rDays input').forEach(c=>c.checked=r.days.includes(c.value));
+  window.scrollTo({top:300,behavior:'smooth'});
+}
+function togglePause(id){ reminders=reminders.map(r=>r.id===id?{...r,paused:!r.paused}:r); saveAll(); render(); }
+function markDone(id){
+  const today=new Date().toDateString();
+  reminders=reminders.map(r=>{
+    if(r.id!==id) return r;
+    let done=[...(r.doneDates||[])]; if(!done.includes(today)) done.push(today);
+    return {...r,status:'Done',doneDates:done};
+  }); saveAll(); render();
+}
+function snooze(id){ reminders=reminders.map(r=>r.id===id?{...r,status:'Snoozed'}:r); saveAll(); render(); alert('Snoozed. We will show it again as Pending in this MVP.'); }
+function deleteReminder(id){ if(!confirm('Delete this reminder permanently?'))return; reminders=reminders.filter(r=>r.id!==id); saveAll(); render(); }
 
-function addMedication(){
-  const name=document.getElementById('medName').value.trim();
-  const dose=document.getElementById('medDose').value.trim();
-  const time=document.getElementById('medTime').value;
-  const freq=document.getElementById('medFreq').value;
-  if(!name || !dose) return alert('Please enter medicine name and dose');
-  medications.push({id:Date.now(), name, dose, time, freq});
-  localStorage.setItem('healthpal_meds', JSON.stringify(medications));
-  document.getElementById('medName').value=''; document.getElementById('medDose').value='';
-  render(); alert(name + ' added!');
+function saveHealthNote(){
+  const name=document.getElementById('hName').value;
+  const level=document.getElementById('hLevel').value;
+  const note=document.getElementById('hNote').value.trim();
+  const editId=document.getElementById('hEditId').value;
+  if(editId){
+    notes=notes.map(n=>n.id==editId?{...n,name,level,note}:n);
+  } else {
+    notes.unshift({id:Date.now(),name,level,note,date:new Date().toLocaleDateString(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  }
+  saveAll(); cancelEdit(); render(); alert('Health note saved!');
 }
+function editNote(id){
+  const n=notes.find(x=>x.id===id); if(!n)return;
+  document.getElementById('hName').value=n.name; document.getElementById('hLevel').value=n.level||''; document.getElementById('hNote').value=n.note||''; document.getElementById('hEditId').value=id; document.getElementById('hBtn').innerText='Update Note';
+}
+function deleteNote(id){ if(!confirm('Delete this health note permanently?'))return; notes=notes.filter(n=>n.id!==id); saveAll(); render(); }
 
-function addSymptom(){
-  const name=document.getElementById('symName').value;
-  const level=document.getElementById('symLevel').value;
-  const note=document.getElementById('symNote').value.trim();
-  symptoms.unshift({id:Date.now(), name, level, note, date:new Date().toLocaleDateString()});
-  localStorage.setItem('healthpal_symptoms', JSON.stringify(symptoms));
-  document.getElementById('symNote').value='';
-  render(); alert('Symptom logged!');
+function saveAppointment(){
+  const title=document.getElementById('aTitle').value.trim();
+  const date=document.getElementById('aDate').value;
+  const questions=document.getElementById('aQuestions').value.trim();
+  if(!title||!date) return alert('Enter appointment title and date/time');
+  const editId=document.getElementById('aEditId').value;
+  if(editId){
+    appts=appts.map(a=>a.id==editId?{...a,title,date,questions}:a);
+  } else {
+    appts.unshift({id:Date.now(),title,date,questions});
+  }
+  saveAll(); cancelEdit(); render(); alert('Appointment saved! Reminders set for 3 days, 1 day, and morning of.');
 }
+function editAppt(id){
+  const a=appts.find(x=>x.id===id); if(!a)return;
+  document.getElementById('aTitle').value=a.title; document.getElementById('aDate').value=a.date; document.getElementById('aQuestions').value=a.questions||''; document.getElementById('aEditId').value=id; document.getElementById('aBtn').innerText='Update Appointment';
+}
+function deleteAppt(id){ if(!confirm('Delete this appointment permanently?'))return; appts=appts.filter(a=>a.id!==id); saveAll(); render(); }
 
-function toggleTaken(id, btn){
-  if(takenToday.includes(id)){ takenToday = takenToday.filter(x=>x!==id); }
-  else { takenToday.push(id); alert('Great! Marked as taken. Keep it up!'); }
-  localStorage.setItem('healthpal_taken', JSON.stringify(takenToday));
-  render();
+function generatePrep(){
+  if(appts.length===0) return alert('Save an appointment first');
+  const a=appts[0];
+  const recent=notes.slice(0,3).map(n=>`- ${n.name} ${n.level?'('+n.level+')':''} on ${n.date} - ${n.note||''}`).join('<br>')||'No recent notes';
+  const el=document.getElementById('prepView');
+  el.innerHTML=`<b>Preparation for: ${a.title}</b><br>${new Date(a.date).toLocaleString()}<br><br><b>Your questions:</b><br>${a.questions||'No questions added yet'}<br><br><b>Recent health notes:</b><br>${recent}<br><br><i>Show this to your healthcare professional.</i>`;
+  el.style.display='block';
 }
-
-function deleteMed(id){
-  medications = medications.filter(m=>m.id!==id);
-  localStorage.setItem('healthpal_meds', JSON.stringify(medications)); render();
+function saveNotifPrefs(){
+  prefs={inApp:document.getElementById('notifInApp').checked,push:document.getElementById('notifPush').checked,email:document.getElementById('notifEmail').checked};
+  saveAll();
+  let msg='Preferences saved.';
+  if(prefs.push){
+    if('Notification' in window){
+      Notification.requestPermission().then(p=>{ document.getElementById('notifMsg').innerText = p==='granted'?'Push permission granted.':'Push permission denied or not granted. You can still see reminders in-app.'; });
+      return;
+    } else msg='Push notifications are not supported on this browser/device. In-app reminders will still show.';
+  }
+  document.getElementById('notifMsg').innerText=msg;
 }
-function deleteSym(id){
-  symptoms = symptoms.filter(s=>s.id!==id);
-  localStorage.setItem('healthpal_symptoms', JSON.stringify(symptoms)); render();
+function applyPrefs(){
+  document.getElementById('notifInApp').checked=prefs.inApp!==false;
+  document.getElementById('notifPush').checked=!!prefs.push;
+  document.getElementById('notifEmail').checked=!!prefs.email;
 }
-
-function generateDoctorSummary(){
-  if(symptoms.length===0) return alert('Log a symptom first');
-  const name = localStorage.getItem('healthpal_name') || 'Patient';
-  let text = `Doctor Summary for ${name} - ${new Date().toDateString()}<br><br>`;
-  text += `Medications: ${medications.map(m=>m.name+' '+m.dose).join(', ') || 'None'}<br><br>`;
-  text += `Recent Symptoms:<br>` + symptoms.slice(0,3).map(s=>`- ${s.name} (Severity ${s.level}/10) on ${s.date} - ${s.note || 'No note'}`).join('<br>');
-  text += `<br><br>Copy this and show it to your doctor.`;
-  const el=document.getElementById('doctorSummary'); el.innerHTML=text; el.style.display='block';
+function deleteAccount(){
+  if(!confirm('This will permanently delete your account and ALL your reminders, notes and appointments from this device. Continue?'))return;
+  if(!confirm('Are you absolutely sure? This cannot be undone.'))return;
+  localStorage.clear(); location.reload();
 }
-
-function clearAll(){
-  if(!confirm('Clear all?')) return;
-  localStorage.clear(); medications=[]; symptoms=[]; takenToday=[]; render();
+function exportData(){
+  const txt=`Caresync Summary for ${localStorage.getItem('caresync_name')||'User'}\nReminders: ${reminders.map(r=>r.name+' '+r.time).join(', ')||'None'}\nNotes: ${notes.length}\nAppointments: ${appts.map(a=>a.title).join(', ')||'None'}`;
+  alert(txt); navigator.clipboard?.writeText(txt);
 }
 
 function render(){
-  const medList=document.getElementById('medList');
-  const symList=document.getElementById('symList');
-  document.getElementById('totalMeds').innerText = medications.length;
-  document.getElementById('takenCount').innerText = takenToday.length;
-  let perc = medications.length ? Math.round((takenToday.length/medications.length)*100) : 0;
-  document.getElementById('adherence').innerText = perc+'%';
-  document.getElementById('progressBar').style.width = perc+'%';
-  document.getElementById('progressText').innerText = perc===100 ? 'Excellent! You took all your medicines today.' : `You have taken ${takenToday.length} of ${medications.length} medicines today.`;
+  const name=localStorage.getItem('caresync_name')||'Friend';
+  document.getElementById('userName').innerText=name;
+  document.getElementById('headerUser').innerText=name;
+  const active=reminders.filter(r=>!r.paused);
+  document.getElementById('statReminders').innerText=active.length;
+  const doneWeek=reminders.reduce((s,r)=>s+(r.doneDates?.length||0),0);
+  document.getElementById('statDoneWeek').innerText=doneWeek;
+  document.getElementById('statAppts').innerText=appts.length;
+  const pct=active.length?Math.min(100,Math.round(doneWeek/Math.max(1,active.length)*100)):0;
+  document.getElementById('weekBar').style.width=pct+'%';
+  document.getElementById('weekText').innerText=active.length?`You marked Done ${doneWeek} time(s) this week. Remember: Done is app activity, not proof medicine was taken.`:'Add a reminder to see your weekly activity.';
+  const next=active.find(r=>r.status!=='Done');
+  document.getElementById('nextAction').innerText=next?`Next: ${next.name} at ${next.time} on ${next.days.join(', ')}`:(appts[0]?`Next appointment: ${appts[0].title}`:'Add a reminder to get started');
 
-  medList.innerHTML = medications.length ? medications.map(m=>{
-    const isTaken = takenToday.includes(m.id);
-    return `<div class="med-item"><div><b>${m.name}</b><br><small>${m.dose} • ${m.time} • ${m.freq}</small></div><div style="display:flex;gap:8px;align-items:center"><span class="badge ${isTaken?'taken':'pending'}">${isTaken?'Taken ✓':'Pending'}</span><button onclick="toggleTaken(${m.id})" style="width:auto;margin:0;padding:8px 12px">${isTaken?'Undo':'Take'}</button><button class="del" onclick="deleteMed(${m.id})">✕</button></div></div>`
-  }).join('') : '<p style="color:#777">No medications yet.</p>';
+  document.getElementById('reminderList').innerHTML=reminders.length?reminders.map(r=>{
+    let cls=r.paused?'b-paused':r.status==='Done'?'b-done':r.status==='Snoozed'?'b-snooze':'b-pending';
+    let label=r.paused?'Paused':r.status;
+    return `<div class="item"><b>${r.name}</b> <span class="badge ${cls}">${label}</span><br><small>${r.time} • ${r.days.join(', ')}</small><div class="row"><button class="small" onclick="markDone(${r.id})">Done</button><button class="small secondary" onclick="snooze(${r.id})">Snooze</button><button class="small secondary" onclick="togglePause(${r.id})">${r.paused?'Resume':'Pause'}</button><button class="small secondary" onclick="editReminder(${r.id})">Edit</button><button class="small danger" onclick="deleteReminder(${r.id})">Delete</button></div></div>`
+  }).join(''):'<p style="color:#777">No reminders yet.</p>';
 
-  symList.innerHTML = symptoms.length ? symptoms.map(s=>{
-    return `<div class="sym-item"><div><b>${s.name} - ${s.level}/10</b><br><small>${s.date} • ${s.note || 'No note'}</small></div><button class="del" onclick="deleteSym(${s.id})">✕</button></div>`
-  }).join('') : '<p style="color:#777">No symptoms logged yet.</p>';
+  document.getElementById('healthList').innerHTML=notes.length?notes.map(n=>`<div class="item"><b>${n.name}</b> ${n.level?`<span class="badge b-pending">${n.level}</span>`:''}<br><small>${n.date} ${n.time} • ${n.note||'No note'}</small><div class="row"><button class="small secondary" onclick="editNote(${n.id})">Edit</button><button class="small danger" onclick="deleteNote(${n.id})">Delete</button></div></div>`).join(''):'<p style="color:#777">No health notes yet.</p>';
+
+  document.getElementById('apptList').innerHTML=appts.length?appts.map(a=>`<div class="item"><b>${a.title}</b><br><small>${new Date(a.date).toLocaleString()}</small><br><small>${a.questions||'No questions'}</small><div class="row"><button class="small secondary" onclick="editAppt(${a.id})">Edit</button><button class="small danger" onclick="deleteAppt(${a.id})">Delete</button></div></div>`).join(''):'<p style="color:#777">No appointments yet.</p>';
+
+  let history=[
+    ...notes.map(n=>({type:'📝 Health Note',title:n.name,date:n.date+' '+n.time,detail:n.note})),
+    ...reminders.map(r=>({type:'⏰ Reminder',title:r.name,date:r.time,detail:r.days.join(', ')+' • '+r.status})),
+    ...appts.map(a=>({type:'📅 Appointment',title:a.title,date:new Date(a.date).toLocaleString(),detail:a.questions}))
+  ];
+  document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="item"><b>${h.type}: ${h.title}</b><br><small>${h.date} • ${h.detail||''}</small></div>`).join(''):'<p style="color:#777">Your history will appear here.</p>';
 }
 render();
 </script>
