@@ -109,8 +109,8 @@ Diagnosis, treatment or dosage advice, prescriptions, clinician messaging, hospi
 3. No installation needed
 
 ## 🔗 Links
-- **Repo:** https://github.com/napo6484/HealthPal
-- **Live Demo:** https://napo6484.github.io/HealthPal/
+- **Repo:** https://github.com/napo6484/Caresync
+- **Live Demo:** https://napo6484.github.io/Caresync/
 
 ## 👥 Team - Group 2
 - **Product Management:** Problem statement, personas, MVP scope
