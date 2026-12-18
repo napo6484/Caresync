@@ -6,7 +6,7 @@ Caresync helps people organise medication routines, health notes, and appointmen
 
 > **Important:** Caresync is an organisational aid only. It does not diagnose, advise on treatment or dosage, or replace a clinician. Marking a reminder as Done does not prove medicine was taken.
 
-## 🎯 Problem Statement (From Product Management)
+## 🎯 Problem Statement 
 
 Many people struggle to stay consistent with personal health routines. They forget to take medication on time, forget how they felt before a doctor visit, and arrive at appointments without their questions or recent symptoms organised.
 
@@ -19,7 +19,7 @@ There is no simple, personal tool that combines:
 
 Caresync solves this as a personal health routine companion.
 
-## 👥 Target Personas (From Product Management)
+## 👥 Target Personas 
 
 ### 1. The Routine Juggler
 - Takes medication or does a health routine daily, often at different times
@@ -89,7 +89,7 @@ Caresync lets users:
 ## 🚫 Out of Scope for MVP
 Diagnosis, treatment or dosage advice, prescriptions, clinician messaging, hospital records, wearables / device integration, multi-user accounts
 
-## 🛠️ Tech Stack - Frontend Developer
+## 🛠️ Tech Stack 
 - **HTML5:** Structure, semantic layout, forms
 - **CSS3:** Responsive styling, mobile-first health theme
 - **JavaScript (Vanilla JS):** Dashboard logic, form validation, state management
@@ -114,7 +114,7 @@ Diagnosis, treatment or dosage advice, prescriptions, clinician messaging, hospi
 
 ## 👥 Team - Group 2
 - **Product Management:** Problem statement, personas, MVP scope
-- **Frontend Developer:** Moses Kwasi - Dashboard, forms, reminders, health notes, appointment prep
+- **Frontend Developer:** - Dashboard, forms, reminders, health notes, appointment prep
 - **Backend Developer:** API endpoints (in progress)
 - **UI/UX Designer:** User flows
 - **Project Manager:** Documentation and coordination
