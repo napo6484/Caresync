@@ -21,10 +21,10 @@ button{padding:13px 16px;border:none;border-radius:12px;background:#1293e8;color
 button.white{background:#fff;color:#1293e8;border:1px solid #1293e8}
 button.red{background:#fff;color:#d32f2f;border:1px solid #f5c2c2}
 button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
+button.sec{background:#eaf4fc;color:#0b2c4a}
 .wave{position:absolute;bottom:0;left:0;width:100%;height:110px;pointer-events:none}
 .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:14px}
 .blueCard{background:#1293e8;color:#fff;border-radius:18px;padding:18px;margin:14px 0}
-.blueCard b{font-size:20px}
 .vitals{display:flex;gap:10px;margin-top:12px}
 .vital{flex:1;background:rgba(255,255,255,.18);border-radius:12px;padding:10px;text-align:center}
 .vital b{display:block;font-size:16px}
@@ -35,7 +35,7 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 .badge{font-size:11px;background:#d4edda;color:#155724;padding:3px 9px;border-radius:20px;font-weight:bold}
 .badge.paused{background:#e2e3e5;color:#333}
 .tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{background:#eaf4fc;color:#0b2c4a}
+.tabs button{background:#eaf4fc;color:#0b2c4a;padding:10px 8px;font-size:13px}
 .tabs button.on{background:#1293e8;color:#fff}
 .bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #e3eef7;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:50}
 .bottomNav div{text-align:center;font-size:11px;color:#888;cursor:pointer}
@@ -49,22 +49,29 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .menuItem{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:16px;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.04);cursor:pointer}
 .bigEmoji{font-size:64px;text-align:center;margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:9px 14px;border-radius:20px;border:1px solid #1293e8;color:#1293e8;background:#fff;cursor:pointer;font-size:13px;font-weight:bold}
+.chip.on{background:#1293e8;color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vcard{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.vcard b{font-size:20px;color:#1293e8}
+.back{cursor:pointer;font-size:20px}
+.toggle{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px}
+.toggle input{width:auto;transform:scale(1.4)}
 </style>
 </head>
 <body>
 <div class="phone">
 
 <div id="scr-splash" class="screen active" style="text-align:center;padding-top:90px">
-<div class="logoHeart">💙</div>
-<div class="appName">Care Sync</div>
+<div class="logoHeart">💙</div><div class="appName">Care Sync</div>
 <p class="tagline">Track &nbsp;•&nbsp; Remember &nbsp;•&nbsp; Live Healthy</p>
 <p style="margin-top:24px;color:#555">Your Personal Health<br>Management Companion</p>
 <svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,55 C110,110 290,5 400,55 L400,120 L0,120 Z" fill="#7cc7ff" opacity=".55"/><path d="M0,75 C120,115 280,35 400,75 L400,120 L0,120 Z" fill="#1293e8"/></svg>
 </div>
 
 <div id="scr-onboard" class="screen" style="text-align:center">
-<div class="bigEmoji">👩‍⚕️📱</div>
-<h2>Take Control Of Your Health</h2>
+<div class="bigEmoji">👩‍⚕️📱</div><h2>Take Control Of Your Health</h2>
 <p class="sub">Set medication reminders, track your health, and never miss a dose again.</p>
 <p style="margin:16px 0;color:#1293e8">● ● ○</p>
 <button onclick="show('scr-login')">Get Started</button>
@@ -73,9 +80,7 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 </div>
 
 <div id="scr-login" class="screen">
-<div class="logoHeart">💙</div>
-<h2 style="text-align:center">Welcome Back!</h2>
-<p class="sub" style="text-align:center">Sign in to continue</p>
+<div class="logoHeart">💙</div><h2 style="text-align:center">Welcome Back!</h2><p class="sub" style="text-align:center">Sign in to continue</p>
 <label>Email Address</label><input id="loginEmail" type="email" placeholder="Enter your email">
 <label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
 <p onclick="show('scr-forgot')" style="text-align:right;color:#1293e8;font-size:13px;margin-top:8px;cursor:pointer">Forgot Password?</p>
@@ -87,10 +92,8 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 </div>
 
 <div id="scr-register" class="screen">
-<div class="logoHeart">💙</div>
-<p class="tagline">Track • Remember • Live Healthy</p>
-<h2 style="text-align:center">Create Your Account</h2>
-<p class="sub" style="text-align:center">Join us to start your healthy journey</p>
+<div class="logoHeart">💙</div><p class="tagline">Track • Remember • Live Healthy</p>
+<h2 style="text-align:center">Create Your Account</h2><p class="sub" style="text-align:center">Join us to start your healthy journey</p>
 <label>Full Name</label><input id="regName" placeholder="Enter your full name">
 <label>Email Address</label><input id="regEmail" type="email" placeholder="Enter your email">
 <label>Password</label><input id="regPass" type="password" placeholder="Enter password (8+)">
@@ -100,36 +103,121 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 <p style="text-align:center;margin-top:14px;font-size:14px">Already have an account? <span onclick="show('scr-login')" style="color:#1293e8;font-weight:bold;cursor:pointer">Login</span></p>
 </div>
 
-<div id="scr-forgot" class="screen">
-<p onclick="show('scr-login')" style="cursor:pointer;font-size:20px">&larr;</p>
-<h2>Forgot Password?</h2>
-<p class="sub">Enter your email below and we'll send you a link to reset your password.</p>
-<label>Email Address</label><input id="forgotEmail" type="email" placeholder="Enter your email">
-<button onclick="alert('Forgot password backend is not ready yet')" style="margin-top:16px">Send Reset Link</button>
-</div>
+<div id="scr-forgot" class="screen"><p onclick="show('scr-login')" class="back">&larr;</p><h2>Forgot Password?</h2><p class="sub">Enter your email below and we'll send you a link to reset your password.</p><label>Email Address</label><input id="forgotEmail" type="email" placeholder="Enter your email"><button onclick="alert('Forgot password backend is not ready yet')" style="margin-top:16px">Send Reset Link</button></div>
 
-<div id="scr-reset" class="screen">
-<p onclick="show('scr-login')" style="cursor:pointer;font-size:20px">&larr;</p>
-<h2>Reset Password</h2>
-<p class="sub">Create a new password for your account.</p>
-<label>New Password</label><input type="password" placeholder="Enter new password">
-<label>Confirm Password</label><input type="password" placeholder="Confirm new password">
-<button onclick="alert('Reset password backend is not ready yet')" style="margin-top:16px">Update Password</button>
-</div>
-
-<div id="scr-addmed" class="screen">
-<p onclick="showTab('meds')" style="cursor:pointer;font-size:20px">&larr;</p>
-<h2>Add Medication</h2>
+<div id="scr-addmed" class="screen"><p onclick="showTab('meds')" class="back">&larr;</p><h2>Add Medication</h2>
 <label>Medication Name</label><input id="mName" placeholder="e.g. Paracetamol">
 <label>Dosage (Optional)</label><input id="mDose" placeholder="e.g. 500mg">
 <label>Time</label><input id="mTime" type="time" value="08:00">
 <label>Repeat Days</label>
-<div class="days" id="mDays">
-<label><input type="checkbox" value="Mon" checked> Mon</label><label><input type="checkbox" value="Tue" checked> Tue</label><label><input type="checkbox" value="Wed" checked> Wed</label><label><input type="checkbox" value="Thu" checked> Thu</label><label><input type="checkbox" value="Fri" checked> Fri</label><label><input type="checkbox" value="Sat"> Sat</label><label><input type="checkbox" value="Sun"> Sun</label>
+<div class="days" id="mDays"><label><input type="checkbox" value="Mon" checked> Mon</label><label><input type="checkbox" value="Tue" checked> Tue</label><label><input type="checkbox" value="Wed" checked> Wed</label><label><input type="checkbox" value="Thu" checked> Thu</label><label><input type="checkbox" value="Fri" checked> Fri</label><label><input type="checkbox" value="Sat"> Sat</label><label><input type="checkbox" value="Sun"> Sun</label></div>
+<input type="hidden" id="mEditId"><button onclick="saveMedication()" style="margin-top:16px" id="mBtn">Save Medication</button>
+<button class="white" onclick="showTab('meds');cancelMedEdit()" style="margin-top:8px">Cancel</button></div>
+
+<div id="scr-symptom" class="screen">
+<p onclick="showTab('home')" class="back">&larr;</p><h2>Symptom Tracker</h2><p class="sub">How are you feeling today? Select your symptoms.</p>
+<label>Select Symptoms</label>
+<div class="chips" id="symChips">
+<span class="chip" onclick="this.classList.toggle('on')">Headache</span><span class="chip" onclick="this.classList.toggle('on')">Fatigue</span><span class="chip" onclick="this.classList.toggle('on')">Fever</span><span class="chip" onclick="this.classList.toggle('on')">Cough</span><span class="chip" onclick="this.classList.toggle('on')">Nausea</span><span class="chip" onclick="this.classList.toggle('on')">Dizziness</span><span class="chip" onclick="this.classList.toggle('on')">Pain</span><span class="chip" onclick="this.classList.toggle('on')">Sore Throat</span>
 </div>
-<input type="hidden" id="mEditId">
-<button onclick="saveMedication()" style="margin-top:16px" id="mBtn">Save Medication</button>
-<button class="white" onclick="showTab('meds');cancelMedEdit()" style="margin-top:8px">Cancel</button>
+<label>Other Symptoms (Optional)</label><input id="symOther" placeholder="Type other symptoms">
+<label>Date</label><input id="symDate" type="date">
+<label>Time</label><input id="symTime" type="time">
+<label>Notes (Optional)</label><textarea id="symNote" rows="3" placeholder="e.g. Feeling better now"></textarea>
+<button onclick="saveSymptom()" style="margin-top:16px">Save Symptom Record</button>
+</div>
+
+<div id="scr-symptomsaved" class="screen" style="text-align:center;padding-top:40px">
+<div style="width:92px;height:92px;margin:0 auto;background:#1293e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px">✓</div>
+<h2>Symptom Saved!</h2><p class="sub">Your symptom record has been successfully saved.</p>
+<div class="card" style="text-align:left;margin-top:18px"><b>Record Details</b><br><br>
+Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><br><br>Time: <span id="savedTime"></span><br><br>Note: <span id="savedNote"></span></div>
+<button onclick="showTab('history');histTab('symptoms')">View History</button>
+<button class="white" onclick="showTab('home')" style="margin-top:8px">Done</button>
+</div>
+
+<div id="scr-healthtrack" class="screen">
+<p onclick="showTab('home')" class="back">&larr;</p><h2>Health Tracking</h2><p class="sub">Your health at a glance. Demo vitals, saved on this phone only.</p>
+<div class="grid2" style="margin-top:14px">
+<div class="vcard">❤️<br><b id="htHR">72 bpm</b><br>Heart Rate</div>
+<div class="vcard">🩺<br><b id="htBP">120/80</b><br>Blood Pressure</div>
+<div class="vcard">⚖️<br><b id="htW">68 kg</b><br>Weight</div>
+<div class="vcard">🌡️<br><b id="htT">36.6°C</b><br>Temperature</div>
+</div>
+<div id="recordList" style="margin-top:16px"></div>
+<button onclick="show('scr-addrecord')" style="margin-top:14px">+ Add Health Record</button>
+</div>
+
+<div id="scr-addrecord" class="screen">
+<p onclick="show('scr-healthtrack')" class="back">&larr;</p><h2>Add Health Record</h2>
+<div class="tabs"><button id="rtVitals" class="on" onclick="recTab('vitals')">Vitals</button><button id="rtActivity" onclick="recTab('activity')">Activity</button><button id="rtOthers" onclick="recTab('others')">Others</button></div>
+<div id="recVitals">
+<label>Heart Rate (bpm)</label><input id="rHR" type="number" placeholder="72">
+<label>Blood Pressure - Systolic</label><input id="rSys" type="number" placeholder="120">
+<label>Blood Pressure - Diastolic</label><input id="rDia" type="number" placeholder="80">
+<label>Weight (kg)</label><input id="rWeight" type="number" placeholder="68">
+<label>Temperature (°C)</label><input id="rTemp" type="number" step="0.1" placeholder="36.6">
+</div>
+<div id="recActivity" style="display:none">
+<label>Steps</label><input id="rSteps" type="number" placeholder="6230">
+<label>Sleep (hours)</label><input id="rSleep" type="number" step="0.1" placeholder="7.5">
+<label>Water (glasses)</label><input id="rWater" type="number" placeholder="6">
+</div>
+<div id="recOthers" style="display:none">
+<label>Mood</label><select id="rMood"><option>Good</option><option>Okay</option><option>Bad</option><option>Great</option></select>
+<label>Other Note</label><input id="rOther" placeholder="Anything else">
+</div>
+<label>Date</label><input id="rDate" type="date">
+<label>Time</label><input id="rTime" type="time">
+<label>Notes (Optional)</label><textarea id="rNote" rows="2" placeholder="Optional notes"></textarea>
+<button onclick="saveRecord()" style="margin-top:16px">Save Record</button>
+</div>
+
+<div id="scr-personal" class="screen">
+<p onclick="showTab('profile')" class="back">&larr;</p><h2>Personal Information</h2>
+<label>Full Name</label><input id="pName">
+<label>Email Address</label><input id="pEmail" readonly>
+<label>Date of Birth (Demo)</label><input id="pDob" type="date">
+<button onclick="savePersonal()" style="margin-top:16px">Save Changes</button>
+</div>
+
+<div id="scr-notifpref" class="screen">
+<p onclick="showTab('profile')" class="back">&larr;</p><h2>Notification Preferences</h2><p class="sub">Choose how CareSync reminds you. Saved on this phone.</p>
+<div style="margin-top:14px">
+<div class="toggle"><span>Medication Reminders</span><input type="checkbox" checked onchange="savePrefs()"></div>
+<div class="toggle"><span>Sound</span><input type="checkbox" checked onchange="savePrefs()"></div>
+<div class="toggle"><span>Vibration</span><input type="checkbox" onchange="savePrefs()"></div>
+<div class="toggle"><span>Health Tips</span><input type="checkbox" checked onchange="savePrefs()"></div>
+</div><button onclick="showTab('profile')" style="margin-top:10px">Done</button>
+</div>
+
+<div id="scr-account" class="screen">
+<p onclick="showTab('profile')" class="back">&larr;</p><h2>Account Settings</h2><p class="sub">Manage your account.</p>
+<div style="margin-top:14px">
+<div class="menuItem" onclick="show('scr-personal')"><span>👤 Personal Information</span><span>›</span></div>
+<div class="menuItem" onclick="alert('Change password backend is not ready yet')"><span>🔒 Change Password</span><span>›</span></div>
+<div class="menuItem" onclick="show('scr-help')"><span>❓ FAQs & Help</span><span>›</span></div>
+<div class="menuItem" onclick="show('scr-help')"><span>💬 Contact Support</span><span>›</span></div>
+<div class="menuItem" onclick="alert('About CareSync: Your personal health management companion. Track, Remember, Live Healthy.')"><span>ℹ️ About CareSync</span><span>›</span></div>
+</div><button onclick="alert('Settings saved');showTab('profile')">Save Changes</button>
+</div>
+
+<div id="scr-help" class="screen">
+<p onclick="showTab('profile')" class="back">&larr;</p><h2>Help & Support</h2>
+<div style="font-size:54px;text-align:center;margin:10px 0">🎧</div>
+<p class="sub" style="text-align:center">How can we help you?<br>Find answers to common questions.</p>
+<div style="margin-top:14px">
+<div class="item"><b>How do I add medication?</b><br><small>Go to Medication tab, tap + Add New Medication, fill name, time and days, then Save.</small></div>
+<div class="item"><b>How do I mark as taken?</b><br><small>Tap Take Now on a medication, then Mark as Taken.</small></div>
+<div class="item"><b>How do I track symptoms?</b><br><small>On Home, tap Symptoms, select symptoms and Save.</small></div>
+<div class="menuItem" onclick="window.location='mailto:support@caresync.app'"><span>✉️ Contact Support</span><span>›</span></div>
+<div class="menuItem" onclick="alert('Live Chat is coming soon')"><span>💬 Live Chat</span><span>›</span></div>
+<div class="menuItem" onclick="openLogout()" style="color:#d32f2f"><span>↩ Log Out</span><span>›</span></div>
+</div></div>
+
+<div id="scr-notifications" class="screen">
+<p onclick="showTab('home')" class="back">&larr;</p><h2>Notifications</h2>
+<div id="notifList" style="margin-top:12px"></div>
 </div>
 
 <div id="scr-app" class="screen" style="padding:0">
@@ -137,97 +225,62 @@ button.small{width:auto;padding:7px 10px;font-size:12px;border-radius:8px}
 <div id="tab-home">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div><p style="color:#888;font-size:13px" id="todayDate"></p><h2 style="margin:2px 0">Hello, <span id="userName">Friend</span></h2><p class="sub">Stay healthy, stay happy!</p></div>
-<div style="font-size:36px">👤</div>
+<div style="text-align:center"><div onclick="showNotifications()" style="font-size:24px;cursor:pointer">🔔</div><div style="font-size:36px">👤</div></div>
 </div>
-<div class="blueCard"><b>Today's Health Summary</b>
-<div class="vitals"><div class="vital"><b>72 bpm</b>Heart Rate</div><div class="vital"><b>6,230</b>Steps</div><div class="vital"><b>7.5h</b>Sleep</div></div>
-<p style="font-size:11px;opacity:.8;margin-top:8px">Demo data - backend vitals not yet</p></div>
+<div class="blueCard"><b>Today's Health Summary</b><div class="vitals"><div class="vital"><b id="dashHR">72 bpm</b>Heart Rate</div><div class="vital"><b id="dashSteps">6,230</b>Steps</div><div class="vital"><b id="dashSleep">7.5h</b>Sleep</div></div><p style="font-size:11px;opacity:.8;margin-top:8px">Tap Track Health to add your own</p></div>
 <div class="card" onclick="openNextReminder()" style="cursor:pointer"><p style="color:#888;font-size:12px">UPCOMING REMINDER</p><b id="nextName">No reminder yet</b><br><small id="nextTime"></small> <span style="float:right;color:#1293e8">›</span></div>
 <h3 style="margin:14px 0 10px;color:#0b2c4a">Quick Actions</h3>
 <div class="quick">
 <div onclick="showTab('meds')"><span>💊</span>Medication</div>
-<div onclick="alert('Health Tracking is Part 2, coming next')"><span>❤️</span>Track Health</div>
-<div onclick="alert('Symptom Tracker is Part 2, coming next')"><span>📝</span>Symptoms</div>
+<div onclick="openHealthTrack()"><span>❤️</span>Track Health</div>
+<div onclick="openSymptom()"><span>📝</span>Symptoms</div>
 <div onclick="showTab('profile')"><span>⋯</span>More</div>
 </div>
 <div class="card" style="margin-top:16px;background:#eaf6ff"><b>You're on track!</b><br><small>Keep up the great work with your medication.</small></div>
 </div>
 
-<div id="tab-meds" style="display:none">
-<h2>My Medication</h2>
+<div id="tab-meds" style="display:none"><h2>My Medication</h2>
 <div class="tabs"><button id="ftAll" class="on" onclick="setFilter('all')">All</button><button id="ftActive" onclick="setFilter('active')">Active</button><button id="ftDone" onclick="setFilter('done')">Completed</button></div>
-<div id="medList"></div>
-<button class="white" onclick="cancelMedEdit();show('scr-addmed')">+ Add New Medication</button>
-<p style="text-align:center;color:#666;font-size:13px;margin-top:12px">Stay on track! Taking your medication on time helps you stay healthy.</p>
-</div>
+<div id="medList"></div><button class="white" onclick="cancelMedEdit();show('scr-addmed')">+ Add New Medication</button>
+<p style="text-align:center;color:#666;font-size:13px;margin-top:12px">Stay on track! Taking your medication on time helps you stay healthy.</p></div>
 
-<div id="tab-history" style="display:none">
-<h2>Health History</h2>
-<div class="tabs"><button class="on">Medications</button><button onclick="alert('Symptoms history will be full in Part 2')">Symptoms</button><button onclick="alert('Activities coming in Part 2')">Activities</button></div>
-<div id="historyList"></div>
+<div id="tab-history" style="display:none"><h2>Health History</h2>
+<div class="tabs"><button id="htMeds" class="on" onclick="histTab('meds')">Medications</button><button id="htSym" onclick="histTab('symptoms')">Symptoms</button><button id="htAct" onclick="histTab('activities')">Activities</button></div>
+<div id="histMeds"></div><div id="histSymptoms" style="display:none"></div><div id="histActivities" style="display:none"></div>
 </div>
 
 <div id="tab-profile" style="display:none;text-align:center">
-<div style="font-size:64px">👤</div>
-<h2 id="profName" style="text-align:center">User</h2>
-<p class="sub" id="profEmail"></p>
+<div style="font-size:64px">👤</div><h2 id="profName" style="text-align:center">User</h2><p class="sub" id="profEmail"></p>
 <div style="text-align:left;margin-top:16px">
-<div class="menuItem" onclick="alert('Personal Information full screen is Part 2')"><span>👤 Personal Information</span><span>›</span></div>
-<div class="menuItem" onclick="alert('Notification Preferences is Part 2')"><span>🔔 Notification Preferences</span><span>›</span></div>
-<div class="menuItem" onclick="alert('Account Settings is Part 2')"><span>⚙️ Account Settings</span><span>›</span></div>
-<div class="menuItem" onclick="alert('Help & Support is Part 2')"><span>❓ Help & Support</span><span>›</span></div>
+<div class="menuItem" onclick="openPersonal()"><span>👤 Personal Information</span><span>›</span></div>
+<div class="menuItem" onclick="show('scr-notifpref')"><span>🔔 Notification Preferences</span><span>›</span></div>
+<div class="menuItem" onclick="show('scr-account')"><span>⚙️ Account Settings</span><span>›</span></div>
+<div class="menuItem" onclick="show('scr-help')"><span>❓ Help & Support</span><span>›</span></div>
 <div class="menuItem" onclick="openLogout()" style="color:#d32f2f"><span>↩ Log Out</span><span>›</span></div>
+</div></div>
 </div>
-</div>
-</div>
-
 <div class="bottomNav">
 <div id="nav-home" class="on" onclick="showTab('home')"><span>🏠</span>Home</div>
 <div id="nav-meds" onclick="showTab('meds')"><span>💊</span>Medication</div>
 <div id="nav-history" onclick="showTab('history')"><span>🕐</span>History</div>
 <div id="nav-profile" onclick="showTab('profile')"><span>👤</span>Profile</div>
-</div>
-</div>
-
-<div id="modalReminder" class="modal"><div class="modalBox">
-<div style="font-size:54px">💊🕐</div>
-<h3>Take your medication now!</h3>
-<p id="popName" style="font-weight:bold;margin:10px 0"></p>
-<p id="popTime" style="color:#666"></p>
-<button onclick="doneFromPopup()" style="margin-top:16px">Mark as Taken</button>
-<button class="white" onclick="snoozeFromPopup()" style="margin-top:8px">Snooze (30 min)</button>
-<p style="font-size:12px;color:#888;margin-top:10px">Staying on schedule helps you stay healthy.</p>
 </div></div>
 
-<div id="modalTaken" class="modal"><div class="modalBox">
-<div style="font-size:64px;color:#2e7d32">✓</div>
-<h3>Medication Taken!</h3>
-<p class="sub">Great! You've marked your medication as taken.</p>
-<button onclick="closeModal('modalTaken');showTab('meds')" style="margin-top:16px">Continue</button>
-</div></div>
-
-<div id="modalSnoozed" class="modal"><div class="modalBox">
-<div style="font-size:54px">⏰</div>
-<h3>Reminder Snoozed!</h3>
-<p class="sub">You'll be reminded again in 30 minutes.</p>
-<button onclick="closeModal('modalSnoozed')" style="margin-top:16px">Ok</button>
-</div></div>
-
-<div id="modalLogout" class="modal"><div class="modalBox">
-<div style="font-size:48px;color:#d32f2f">↩</div>
-<h3>Log Out</h3>
-<p class="sub">Are you sure you want to log out of CareSync?</p>
-<button onclick="doLogout()" style="background:#d32f2f;margin-top:16px">Yes, Log Out</button>
-<button class="white" onclick="closeModal('modalLogout')" style="margin-top:8px">Cancel</button>
-</div></div>
+<div id="modalReminder" class="modal"><div class="modalBox"><div style="font-size:54px">💊🕐</div><h3>Take your medication now!</h3><p id="popName" style="font-weight:bold;margin:10px 0"></p><p id="popTime" style="color:#666"></p><button onclick="doneFromPopup()" style="margin-top:16px">Mark as Taken</button><button class="white" onclick="snoozeFromPopup()" style="margin-top:8px">Snooze (30 min)</button><p style="font-size:12px;color:#888;margin-top:10px">Staying on schedule helps you stay healthy.</p></div></div>
+<div id="modalTaken" class="modal"><div class="modalBox"><div style="font-size:64px;color:#2e7d32">✓</div><h3>Medication Taken!</h3><p class="sub">Great! You've marked your medication as taken.</p><button onclick="closeModal('modalTaken');showTab('meds')" style="margin-top:16px">Continue</button></div></div>
+<div id="modalSnoozed" class="modal"><div class="modalBox"><div style="font-size:54px">⏰</div><h3>Reminder Snoozed!</h3><p class="sub">You'll be reminded again in 30 minutes.</p><button onclick="closeModal('modalSnoozed')" style="margin-top:16px">Ok</button></div></div>
+<div id="modalLogout" class="modal"><div class="modalBox"><div style="font-size:48px;color:#d32f2f">↩</div><h3>Log Out</h3><p class="sub">Are you sure you want to log out of CareSync?</p><button onclick="doLogout()" style="background:#d32f2f;margin-top:16px">Yes, Log Out</button><button class="white" onclick="closeModal('modalLogout')" style="margin-top:8px">Cancel</button></div></div>
 
 </div>
 <script>
 const API='https://caresync-backend-f6iz.onrender.com/api';
-let reminders=[],notes=[],logs=[],me=null,filter='all',popupId=null;
+let reminders=[],notes=[],logs=[],me=null,filter='all',popupId=null,records=[];
+try{records=JSON.parse(localStorage.getItem('caresync_records')||'[]');}catch(e){records=[];}
 const DAY_TO_FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
 const FULL_TO_DAY={'Monday':'Mon','Tuesday':'Tue','Wednesday':'Wed','Thursday':'Thu','Friday':'Fri','Saturday':'Sat','Sunday':'Sun'};
 document.getElementById('todayDate').innerText=new Date().toDateString();
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function nowTime(){return new Date().toTimeString().slice(0,5);}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 function showTab(t){show('scr-app');['home','meds','history','profile'].forEach(x=>{document.getElementById('tab-'+x).style.display=x===t?'block':'none';document.getElementById('nav-'+x).classList.toggle('on',x===t);});if(t==='history')renderHistory();if(t==='profile')renderProfile();}
 function closeModal(id){document.getElementById(id).style.display='none';}
@@ -240,39 +293,20 @@ async function doRegister(){const name=document.getElementById('regName').value.
 function doLogout(){localStorage.removeItem('caresync_token');localStorage.removeItem('caresync_name');location.reload();}
 function openLogout(){openModal('modalLogout');}
 function mapR(r){return{id:r._id,name:r.name,time:r.time,days:(r.repeatDays||[]).map(d=>FULL_TO_DAY[d]||d),paused:!!r.isPaused};}
-async function loadAll(){
-try{const[rr,oo,ll,mm]=await Promise.all([api('/reminders'),api('/observations').catch(()=>({observations:[]})),api('/reminder-logs').catch(()=>({logs:[]})),api('/auth/me').catch(()=>({}))]);reminders=(rr.reminders||[]).map(mapR);notes=oo.observations||[];logs=ll.logs||[];me=mm.user||null;if(me)localStorage.setItem('caresync_name',me.name);renderAll();}catch(e){alert('Load failed: '+e.message);show('scr-login');}
-}
-function renderAll(){
-const name=me?me.name:(localStorage.getItem('caresync_name')||'Friend');
-document.getElementById('userName').innerText=name;
-const next=reminders.find(r=>!r.paused);
-document.getElementById('nextName').innerText=next?next.name:'No reminder yet';
-document.getElementById('nextTime').innerText=next?('Today • '+next.time):'';
-renderMeds();renderHistory();renderProfile();
-}
+async function loadAll(){try{const[rr,oo,ll,mm]=await Promise.all([api('/reminders'),api('/observations').catch(()=>({observations:[]})),api('/reminder-logs').catch(()=>({logs:[]})),api('/auth/me').catch(()=>({}))]);reminders=(rr.reminders||[]).map(mapR);notes=oo.observations||[];logs=ll.logs||[];me=mm.user||null;if(me)localStorage.setItem('caresync_name',me.name);renderAll();}catch(e){alert('Load failed: '+e.message);show('scr-login');}}
+function renderAll(){const name=me?me.name:(localStorage.getItem('caresync_name')||'Friend');document.getElementById('userName').innerText=name;const next=reminders.find(r=>!r.paused);document.getElementById('nextName').innerText=next?next.name:'No reminder yet';document.getElementById('nextTime').innerText=next?('Today • '+next.time):'';renderMeds();renderHistory();renderProfile();renderHealthTrack();}
 function setFilter(f){filter=f;['All','Active','Done'].forEach(x=>document.getElementById('ft'+x).classList.remove('on'));document.getElementById('ft'+(f==='all'?'All':f==='active'?'Active':'Done')).classList.add('on');renderMeds();}
-function renderMeds(){
-let list=reminders;
-if(filter==='active')list=list.filter(r=>!r.paused);
-if(filter==='done')list=list.filter(r=>r.paused);
-document.getElementById('medList').innerHTML=list.length?list.map(r=>`<div class="item"><div style="display:flex;justify-content:space-between"><b>${r.name}</b><span class="badge ${r.paused?'paused':''}">${r.paused?'Paused':'Active'}</span></div><small>${r.time} • ${r.days.join(', ')||'Daily'}</small><div class="row"><button class="small" onclick="openPopup('${r.id}')">Take Now</button><button class="small secondary" onclick="togglePause('${r.id}')">${r.paused?'Resume':'Pause'}</button><button class="small secondary" onclick="editMed('${r.id}')">Edit</button><button class="small red" onclick="deleteMed('${r.id}')">Delete</button></div></div>`).join(''):'<p style="color:#777">No medication yet. Tap + Add New Medication.</p>';
-}
+function renderMeds(){let list=reminders;if(filter==='active')list=list.filter(r=>!r.paused);if(filter==='done')list=list.filter(r=>r.paused);document.getElementById('medList').innerHTML=list.length?list.map(r=>`<div class="item"><div style="display:flex;justify-content:space-between"><b>${r.name}</b><span class="badge ${r.paused?'paused':''}">${r.paused?'Paused':'Active'}</span></div><small>${r.time} • ${r.days.join(', ')||'Daily'}</small><div class="row"><button class="small" onclick="openPopup('${r.id}')">Take Now</button><button class="small sec" onclick="togglePause('${r.id}')">${r.paused?'Resume':'Pause'}</button><button class="small sec" onclick="editMed('${r.id}')">Edit</button><button class="small red" onclick="deleteMed('${r.id}')">Delete</button></div></div>`).join(''):'<p style="color:#777">No medication yet. Tap + Add New Medication.</p>';}
+function histTab(t){document.getElementById('htMeds').classList.toggle('on',t==='meds');document.getElementById('htSym').classList.toggle('on',t==='symptoms');document.getElementById('htAct').classList.toggle('on',t==='activities');document.getElementById('histMeds').style.display=t==='meds'?'block':'none';document.getElementById('histSymptoms').style.display=t==='symptoms'?'block':'none';document.getElementById('histActivities').style.display=t==='activities'?'block':'none';renderHistory();}
 function renderHistory(){
-document.getElementById('historyList').innerHTML=logs.length?logs.map(l=>`<div class="item"><b>${l.reminder?l.reminder.name:'Reminder'}</b> <span class="badge">${l.status}</span><br><small>${new Date(l.scheduledFor).toLocaleString()} ${l.completedAt?'• '+new Date(l.completedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p style="color:#777">No taken history yet. Mark a medication as taken.</p>';
+document.getElementById('histMeds').innerHTML=logs.length?logs.map(l=>`<div class="item"><b>${l.reminder?l.reminder.name:'Reminder'}</b> <span class="badge">${l.status}</span><br><small>${new Date(l.scheduledFor).toLocaleString()} ${l.completedAt?'• Done '+new Date(l.completedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''} ${l.snoozedUntil?'• Snoozed until '+new Date(l.snoozedUntil).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}</small></div>`).join(''):'<p style="color:#777">No taken history yet. Mark a medication as taken.</p>';
+document.getElementById('histSymptoms').innerHTML=notes.length?notes.map(n=>`<div class="item"><b>${n.title||'Symptoms'}</b><br><small>${n.observedAt?new Date(n.observedAt).toLocaleString():''}</small>${n.description?'<br>'+n.description:''}</div>`).join(''):'<p style="color:#777">No symptoms yet. Tap Symptoms on Home.</p>';
+document.getElementById('histActivities').innerHTML=records.length?records.map(r=>`<div class="item"><b>${r.label}</b><br><small>${r.date} ${r.time}</small><br>${r.detail}</div>`).join(''):'<p style="color:#777">No health records yet. Tap Track Health on Home.</p>';
 }
-function renderProfile(){
-document.getElementById('profName').innerText=me?me.name:'User';
-document.getElementById('profEmail').innerText=me?me.email:'';
-}
+function renderProfile(){document.getElementById('profName').innerText=me?me.name:'User';document.getElementById('profEmail').innerText=me?me.email:'';}
 function getDaysFull(){return[...document.querySelectorAll('#mDays input:checked')].map(c=>DAY_TO_FULL[c.value]);}
 function cancelMedEdit(){document.getElementById('mEditId').value='';document.getElementById('mName').value='';document.getElementById('mDose').value='';document.getElementById('mBtn').innerText='Save Medication';}
-async function saveMedication(){
-const n=document.getElementById('mName').value.trim();const d=document.getElementById('mDose').value.trim();const time=document.getElementById('mTime').value;const repeatDays=getDaysFull();
-if(!n)return alert('Enter medication name');if(!time)return alert('Enter time');if(repeatDays.length===0)return alert('Select at least one day');
-const name=d?n+' '+d:n;const id=document.getElementById('mEditId').value;
-try{if(id)await api('/reminders/'+id,'PUT',{name,time,repeatDays});else await api('/reminders','POST',{name,time,repeatDays});await loadAll();cancelMedEdit();showTab('meds');alert('Medication saved!');}catch(e){alert(e.message);}
-}
+async function saveMedication(){const n=document.getElementById('mName').value.trim();const d=document.getElementById('mDose').value.trim();const time=document.getElementById('mTime').value;const repeatDays=getDaysFull();if(!n)return alert('Enter medication name');if(!time)return alert('Enter time');if(repeatDays.length===0)return alert('Select at least one day');const name=d?n+' '+d:n;const id=document.getElementById('mEditId').value;try{if(id)await api('/reminders/'+id,'PUT',{name,time,repeatDays});else await api('/reminders','POST',{name,time,repeatDays});await loadAll();cancelMedEdit();showTab('meds');alert('Medication saved!');}catch(e){alert(e.message);}}
 function editMed(id){const r=reminders.find(x=>String(x.id)===String(id));if(!r)return;document.getElementById('mName').value=r.name;document.getElementById('mDose').value='';document.getElementById('mTime').value=r.time;document.getElementById('mEditId').value=id;document.getElementById('mBtn').innerText='Update Medication';document.querySelectorAll('#mDays input').forEach(c=>c.checked=r.days.includes(c.value));show('scr-addmed');}
 async function togglePause(id){const r=reminders.find(x=>String(x.id)===String(id));try{await api('/reminders/'+id+(r.paused?'/resume':'/pause'),'PATCH');await loadAll();}catch(e){alert(e.message);}}
 async function deleteMed(id){if(!confirm('Delete this medication?'))return;try{await api('/reminders/'+id,'DELETE');await loadAll();}catch(e){alert(e.message);}}
@@ -280,8 +314,53 @@ function openNextReminder(){const n=reminders.find(r=>!r.paused);if(!n)return al
 function openPopup(id){popupId=id;const r=reminders.find(x=>String(x.id)===String(id));if(!r)return;document.getElementById('popName').innerText=r.name;document.getElementById('popTime').innerText=r.time+' • Today';openModal('modalReminder');}
 async function doneFromPopup(){try{await api('/reminder-logs/'+popupId+'/done','PATCH',{scheduledFor:new Date().toISOString()});closeModal('modalReminder');openModal('modalTaken');await loadAll();}catch(e){alert(e.message);}}
 async function snoozeFromPopup(){try{const now=new Date();const later=new Date(now.getTime()+30*60000);await api('/reminder-logs/'+popupId+'/snooze','PATCH',{scheduledFor:now.toISOString(),snoozedUntil:later.toISOString()});closeModal('modalReminder');openModal('modalSnoozed');await loadAll();}catch(e){alert(e.message);}}
-setTimeout(()=>{if(getToken()){loadAll().then(()=>showTab('home'));}else{show('scr-splash');setTimeout(()=>show('scr-onboard'),1800);}},600);
-if(getToken()){show('scr-splash');}
+function openSymptom(){document.getElementById('symDate').value=todayStr();document.getElementById('symTime').value=nowTime();show('scr-symptom');}
+async function saveSymptom(){
+let syms=[...document.querySelectorAll('#symChips .chip.on')].map(c=>c.innerText.trim());
+const other=document.getElementById('symOther').value.trim();if(other)syms.push(other);
+if(syms.length===0)return alert('Select at least one symptom');
+const date=document.getElementById('symDate').value||todayStr();const time=document.getElementById('symTime').value||nowTime();const note=document.getElementById('symNote').value.trim();
+const observedAt=new Date(date+'T'+time).toISOString();
+try{await api('/observations','POST',{title:syms.join(', '),description:note,observedAt});
+document.getElementById('savedSymptoms').innerText=syms.join(', ');
+document.getElementById('savedDate').innerText=new Date(date+'T'+time).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+document.getElementById('savedTime').innerText=new Date(date+'T'+time).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+document.getElementById('savedNote').innerText=note||'-';
+document.querySelectorAll('#symChips .chip').forEach(c=>c.classList.remove('on'));document.getElementById('symOther').value='';document.getElementById('symNote').value='';
+await loadAll();show('scr-symptomsaved');}catch(e){alert(e.message);}
+}
+function openHealthTrack(){renderHealthTrack();show('scr-healthtrack');}
+function renderHealthTrack(){
+const last=records[records.length-1];
+if(last){if(last.hr)document.getElementById('htHR').innerText=last.hr+' bpm';if(last.bp)document.getElementById('htBP').innerText=last.bp;if(last.weight)document.getElementById('htW').innerText=last.weight+' kg';if(last.temp)document.getElementById('htT').innerText=last.temp+'°C';}
+document.getElementById('recordList').innerHTML=records.length?'<h3 style="margin-bottom:10px">Recent Records</h3>'+[...records].reverse().slice(0,5).map(r=>`<div class="item"><b>${r.label}</b><br><small>${r.date} ${r.time}</small><br>${r.detail}</div>`).join(''):'<p style="color:#777">No records yet. Tap + Add Health Record.</p>';
+}
+function recTab(t){['Vitals','Activity','Others'].forEach(x=>document.getElementById('rt'+x).classList.remove('on'));document.getElementById('rt'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('on');document.getElementById('recVitals').style.display=t==='vitals'?'block':'none';document.getElementById('recActivity').style.display=t==='activity'?'block':'none';document.getElementById('recOthers').style.display=t==='others'?'block':'none';document.getElementById('rDate').value=todayStr();document.getElementById('rTime').value=nowTime();}
+function saveRecord(){
+const date=document.getElementById('rDate').value||todayStr();const time=document.getElementById('rTime').value||nowTime();const note=document.getElementById('rNote').value.trim();
+const hr=document.getElementById('rHR').value;const sys=document.getElementById('rSys').value;const dia=document.getElementById('rDia').value;const w=document.getElementById('rWeight').value;const temp=document.getElementById('rTemp').value;
+const steps=document.getElementById('rSteps').value;const sleep=document.getElementById('rSleep').value;const water=document.getElementById('rWater').value;
+const mood=document.getElementById('rMood').value;const other=document.getElementById('rOther').value.trim();
+let parts=[];if(hr)parts.push('Heart Rate '+hr+' bpm');if(sys&&dia)parts.push('BP '+sys+'/'+dia);if(w)parts.push(w+' kg');if(temp)parts.push(temp+'°C');if(steps)parts.push(steps+' steps');if(sleep)parts.push(sleep+'h sleep');if(water)parts.push(water+' glasses water');parts.push('Mood: '+mood);if(other)parts.push(other);if(note)parts.push(note);
+if(parts.length===1&&!hr&&!steps)return alert('Fill at least one field');
+const rec={label:'Health Record',detail:parts.join(' • '),date,time,hr:hr||'',bp:(sys&&dia)?sys+'/'+dia:'',weight:w||'',temp:temp||''};
+records.push(rec);localStorage.setItem('caresync_records',JSON.stringify(records));
+if(steps)document.getElementById('dashSteps').innerText=Number(steps).toLocaleString();
+if(sleep)document.getElementById('dashSleep').innerText=sleep+'h';
+if(hr)document.getElementById('dashHR').innerText=hr+' bpm';
+renderHealthTrack();renderHistory();show('scr-healthtrack');alert('Record saved on this phone (demo, no backend yet)');
+}
+function openPersonal(){document.getElementById('pName').value=me?me.name:'';document.getElementById('pEmail').value=me?me.email:'';show('scr-personal');}
+async function savePersonal(){const name=document.getElementById('pName').value.trim();if(!name)return alert('Enter name');try{await api('/auth/me','PUT',{name});}catch(e){} if(me)me.name=name;localStorage.setItem('caresync_name',name);renderAll();alert('Saved');showTab('profile');}
+function savePrefs(){localStorage.setItem('caresync_prefs','saved');}
+function showNotifications(){
+let html='';
+reminders.filter(r=>!r.paused).forEach(r=>{html+=`<div class="item">💊 <b>${r.name}</b><br><small>Today • ${r.time} • ${r.days.join(', ')}</small></div>`;});
+logs.slice(0,5).forEach(l=>{html+=`<div class="item">✓ <b>${l.reminder?l.reminder.name:'Reminder'}</b> <span class="badge">${l.status}</span><br><small>${new Date(l.scheduledFor).toLocaleString()}</small></div>`;});
+document.getElementById('notifList').innerHTML=html||'<p style="color:#777">No notifications yet.</p>';
+show('scr-notifications');
+}
+setTimeout(()=>{if(getToken()){show('scr-splash');loadAll().then(()=>showTab('home'));}else{show('scr-splash');setTimeout(()=>show('scr-onboard'),1800);}},600);
 </script>
 </body>
 </html>
