@@ -10,7 +10,7 @@ body{background:#dbeafe;color:#0b2c4a}
 .phone{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fbff;position:relative;overflow:hidden;width:100%}
 .screen{display:none;min-height:100vh;padding:22px 20px 90px}
 .screen.active{display:block}
-.logoHeart{width:92px;height:92px;margin:14px auto 10px;background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.logoHeart{width:92px;height:92px;margin:14px auto 10px;background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .appName{font-size:30px;font-weight:bold;color:#1293e8;text-align:center}
 .tagline{text-align:center;color:#0b2c4a;font-size:13px;margin-top:4px}
 h2{font-size:24px;margin:14px 0 6px}
@@ -51,7 +51,7 @@ button.sec{background:#eaf4fc;color:#0b2c4a}
 .bigEmoji{font-size:64px;text-align:center;margin:16px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{padding:9px 14px;border-radius:20px;border:1px solid #1293e8;color:#1293e8;background:#fff;cursor:pointer;font-size:13px;font-weight:bold}
-.chip.on{background:#1293e8;color:#fff}
+.chip.on{background:#1293e8;color:#1293e8;background:#1293e8;color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vcard{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .vcard b{font-size:20px;color:#1293e8}
@@ -59,6 +59,7 @@ button.sec{background:#eaf4fc;color:#0b2c4a}
 .toggle{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px}
 .toggle input{width:auto;transform:scale(1.4)}
 img{max-width:100%;height:auto}
+#toastBanner{position:fixed;top:14px;left:50%;transform:translate(-50%,-80px);width:calc(100% - 32px);max-width:600px;padding:14px 18px;border-radius:14px;color:#fff;font-size:15px;font-weight:bold;text-align:center;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:all .3s;cursor:pointer;display:none}
 @media (min-width:640px){
 .phone{max-width:720px;box-shadow:0 0 30px rgba(0,0,0,.12)}
 .bottomNav{max-width:720px}
@@ -93,7 +94,7 @@ h2{font-size:30px}
 <div class="phone">
 
 <div id="scr-splash" class="screen active" style="text-align:center;padding-top:90px">
-<div class="logoHeart">💙</div><div class="appName">Care Sync</div>
+<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="appName">Care Sync</div>
 <p class="tagline">Track &nbsp;•&nbsp; Remember &nbsp;•&nbsp; Live Healthy</p>
 <p style="margin-top:24px;color:#555">Your Personal Health<br>Management Companion</p>
 <svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,55 C110,110 290,5 400,55 L400,120 L0,120 Z" fill="#7cc7ff" opacity=".55"/><path d="M0,75 C120,115 280,35 400,75 L400,120 L0,120 Z" fill="#1293e8"/></svg>
@@ -109,9 +110,10 @@ h2{font-size:30px}
 </div>
 
 <div id="scr-login" class="screen">
-<div class="logoHeart">💙</div><h2 style="text-align:center">Welcome Back!</h2><p class="sub" style="text-align:center">Sign in to continue</p>
+<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="text-align:center">Welcome Back!</h2><p class="sub" style="text-align:center">Sign in to continue</p>
 <label>Email Address</label><input id="loginEmail" type="email" placeholder="Enter your email">
 <label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
+<button type="button" class="white small" style="width:auto;margin-top:6px" onclick="togglePass('loginPass',this)">Show password</button>
 <p onclick="show('scr-forgot')" style="text-align:right;color:#1293e8;font-size:13px;margin-top:8px;cursor:pointer">Forgot Password?</p>
 <button onclick="doLogin()" style="margin-top:14px">Login</button>
 <p style="text-align:center;margin:14px 0;color:#888">or</p>
@@ -121,12 +123,16 @@ h2{font-size:30px}
 </div>
 
 <div id="scr-register" class="screen">
-<div class="logoHeart">💙</div><p class="tagline">Track • Remember • Live Healthy</p>
+<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="tagline">Track • Remember • Live Healthy</p>
 <h2 style="text-align:center">Create Your Account</h2><p class="sub" style="text-align:center">Join us to start your healthy journey</p>
 <label>Full Name</label><input id="regName" placeholder="Enter your full name">
 <label>Email Address</label><input id="regEmail" type="email" placeholder="Enter your email">
-<label>Password</label><input id="regPass" type="password" placeholder="Enter password (8+)">
-<label>Confirm Password</label><input id="regPass2" type="password" placeholder="Confirm password">
+<label>Password</label><input id="regPass" type="password" placeholder="Enter password (8+)" oninput="updPassHint()">
+<button type="button" class="white small" style="width:auto;margin-top:6px" onclick="togglePass('regPass',this)">Show password</button>
+<p id="passHint" style="font-size:13px;margin-top:6px;color:#d32f2f">Password must be at least 8 characters (0/8)</p>
+<label>Confirm Password</label><input id="regPass2" type="password" placeholder="Confirm password" oninput="updPassHint()">
+<button type="button" class="white small" style="width:auto;margin-top:6px" onclick="togglePass('regPass2',this)">Show password</button>
+<p id="matchHint" style="font-size:13px;margin-top:4px"></p>
 <label style="display:flex;gap:8px;font-weight:normal"><input type="checkbox" id="regCheck" style="width:auto"> I understand CareSync is not medical advice</label>
 <button onclick="doRegister()" style="margin-top:12px">Sign Up</button>
 <p style="text-align:center;margin-top:14px;font-size:14px">Already have an account? <span onclick="show('scr-login')" style="color:#1293e8;font-weight:bold;cursor:pointer">Login</span></p>
@@ -145,6 +151,7 @@ h2{font-size:30px}
 
 <div id="scr-symptom" class="screen">
 <p onclick="showTab('home')" class="back">&larr;</p><h2>Symptom Tracker</h2><p class="sub">How are you feeling today? Select your symptoms.</p>
+<label>Title</label><input id="symTitle" placeholder="e.g. Headache, Fatigue (leave blank, we will use selected symptoms)">
 <label>Select Symptoms</label>
 <div class="chips" id="symChips">
 <span class="chip" onclick="this.classList.toggle('on')">Headache</span><span class="chip" onclick="this.classList.toggle('on')">Fatigue</span><span class="chip" onclick="this.classList.toggle('on')">Fever</span><span class="chip" onclick="this.classList.toggle('on')">Cough</span><span class="chip" onclick="this.classList.toggle('on')">Nausea</span><span class="chip" onclick="this.classList.toggle('on')">Dizziness</span><span class="chip" onclick="this.classList.toggle('on')">Pain</span><span class="chip" onclick="this.classList.toggle('on')">Sore Throat</span>
@@ -300,9 +307,16 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 <div id="modalSnoozed" class="modal"><div class="modalBox"><div style="font-size:54px">⏰</div><h3>Reminder Snoozed!</h3><p class="sub">You'll be reminded again in 30 minutes.</p><button onclick="closeModal('modalSnoozed')" style="margin-top:16px">Ok</button></div></div>
 <div id="modalLogout" class="modal"><div class="modalBox"><div style="font-size:48px;color:#d32f2f">↩</div><h3>Log Out</h3><p class="sub">Are you sure you want to log out of CareSync?</p><button onclick="doLogout()" style="background:#d32f2f;margin-top:16px">Yes, Log Out</button><button class="white" onclick="closeModal('modalLogout')" style="margin-top:8px">Cancel</button></div></div>
 
+<div id="toastBanner" onclick="hideBanner()"></div>
 </div>
 <script>
 const API='https://caresync-backend-f6iz.onrender.com/api';
+let bannerTimer=null;
+function hideBanner(){var b=document.getElementById('toastBanner');if(!b)return;b.style.opacity='0';b.style.transform='translate(-50%,-80px)';setTimeout(function(){b.style.display='none';},300);}
+function isError(msg){var m=String(msg).toLowerCase();var words=['fail','invalid','required','must','enter ','select at least','fill','do not match','did not match','already','no upcoming','not ready','not in backend','please accept','at least 8','wrong','error','not found','fill at least','no symptom'];for(var i=0;i<words.length;i++){if(m.indexOf(words[i])>-1)return true;}if(m.indexOf('no ')===0)return true;return false;}
+window.alert=function(msg){var b=document.getElementById('toastBanner');if(!b)return;var err=isError(msg);b.innerText=msg;b.style.background=err?'#d32f2f':'#2e7d32';b.style.display='block';setTimeout(function(){b.style.opacity='1';b.style.transform='translate(-50%,0)';},10);clearTimeout(bannerTimer);bannerTimer=setTimeout(hideBanner,3500);};
+function togglePass(id,btn){var i=document.getElementById(id);if(i.type==='password'){i.type='text';btn.innerText='Hide password';}else{i.type='password';btn.innerText='Show password';}i.focus();}
+function updPassHint(){var p=document.getElementById('regPass').value;var p2=document.getElementById('regPass2').value;var h=document.getElementById('passHint');var h2=document.getElementById('matchHint');var n=p.length;h.innerText=n>=8?('Good, '+n+'/8 characters or more'):'Password must be at least 8 characters ('+n+'/8)';h.style.color=n>=8?'#2e7d32':'#d32f2f';if(p2){if(p===p2){h2.innerText='Passwords match';h2.style.color='#2e7d32';}else{h2.innerText='Passwords do not match yet';h2.style.color='#d32f2f';}}else{h2.innerText='';}}
 let reminders=[],notes=[],logs=[],me=null,filter='all',popupId=null,records=[];
 try{records=JSON.parse(localStorage.getItem('caresync_records')||'[]');}catch(e){records=[];}
 const DAY_TO_FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
@@ -348,14 +362,17 @@ async function saveSymptom(){
 let syms=[...document.querySelectorAll('#symChips .chip.on')].map(c=>c.innerText.trim());
 const other=document.getElementById('symOther').value.trim();if(other)syms.push(other);
 if(syms.length===0)return alert('Select at least one symptom');
+const titleVal=document.getElementById('symTitle').value.trim();
+const title=titleVal||syms.join(', ');
 const date=document.getElementById('symDate').value||todayStr();const time=document.getElementById('symTime').value||nowTime();const note=document.getElementById('symNote').value.trim();
+const description=note||title;
 const observedAt=new Date(date+'T'+time).toISOString();
-try{await api('/observations','POST',{title:syms.join(', '),description:note,observedAt});
-document.getElementById('savedSymptoms').innerText=syms.join(', ');
+try{await api('/observations','POST',{title:title,description:description,observedAt:observedAt});
+document.getElementById('savedSymptoms').innerText=title;
 document.getElementById('savedDate').innerText=new Date(date+'T'+time).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 document.getElementById('savedTime').innerText=new Date(date+'T'+time).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 document.getElementById('savedNote').innerText=note||'-';
-document.querySelectorAll('#symChips .chip').forEach(c=>c.classList.remove('on'));document.getElementById('symOther').value='';document.getElementById('symNote').value='';
+document.querySelectorAll('#symChips .chip').forEach(c=>c.classList.remove('on'));document.getElementById('symOther').value='';document.getElementById('symNote').value='';document.getElementById('symTitle').value='';
 await loadAll();show('scr-symptomsaved');}catch(e){alert(e.message);}
 }
 function openHealthTrack(){renderHealthTrack();show('scr-healthtrack');}
@@ -390,9 +407,6 @@ document.getElementById('notifList').innerHTML=html||'<p style="color:#777">No n
 show('scr-notifications');
 }
 setTimeout(()=>{if(getToken()){show('scr-splash');loadAll().then(()=>showTab('home'));}else{show('scr-splash');setTimeout(()=>show('scr-onboard'),1800);}},600);
-document.querySelectorAll('.logoHeart').forEach(function(el){
-el.innerHTML = '<svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84 C20 60 8 42 8 28 C8 14 19 6 31 6 C41 6 48 12 50 18 C52 12 59 6 69 6 C81 6 92 14 92 28 C92 42 80 60 50 84 Z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-});
 </script>
 </body>
 </html>
