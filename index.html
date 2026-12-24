@@ -40,7 +40,6 @@ button.small{padding:7px 10px;font-size:13px;width:auto}
 </style>
 </head>
 <body>
-
 <header>
   <div style="display:flex;align-items:center;gap:10px">
     <img src="logo.jpg" alt="CareSync Logo" style="height:56px;background:#fff;border-radius:10px;padding:4px">
@@ -56,8 +55,11 @@ button.small{padding:7px 10px;font-size:13px;width:auto}
     <p style="margin:12px 0;color:#555;line-height:1.5">CareSync helps you organise reminders, health notes and appointment preparation in one place.</p>
     <p style="background:#fffbe6;padding:12px;border-radius:8px;font-size:14px;line-height:1.5"><b>Important:</b> CareSync is an organisational aid only. It does <b>not</b> diagnose, advise on treatment or dosage, or replace a clinician. Marking a reminder as <b>Done</b> does not prove medicine was taken.</p>
     <label>Your name</label><input id="onboardName" placeholder="e.g. Melvin">
-    <label style="display:flex;gap:8px;align-items:start;font-weight:normal;margin-top:14px"><input type="checkbox" id="ackCheck" style="width:auto;margin-top:3px"> I understand CareSync is not medical advice and I have reviewed how my data is used. My data stays on this device in this MVP.</label>
-    <button onclick="finishOnboard()" style="width:100%;margin-top:16px">I Understand - Enter CareSync</button>
+    <label>Email</label><input id="onboardEmail" type="email" placeholder="e.g. melvin@gmail.com">
+    <label>Password (at least 8 characters)</label><input id="onboardPassword" type="password" placeholder="Enter password">
+    <label style="display:flex;gap:8px;align-items:start;font-weight:normal;margin-top:14px"><input type="checkbox" id="ackCheck" style="width:auto;margin-top:3px"> I understand CareSync is not medical advice and I accept the disclaimer.</label>
+    <button onclick="finishOnboard()" style="width:100%;margin-top:16px" id="authBtn">Create Account - Enter CareSync</button>
+    <p style="text-align:center;margin-top:10px;font-size:14px">Already have an account? <a href="#" onclick="toggleAuthMode();return false;" id="authToggle">Login instead</a></p>
   </div>
 </div>
 
@@ -66,6 +68,7 @@ button.small{padding:7px 10px;font-size:13px;width:auto}
     <h3>Hello, <span id="userName">Friend</span></h3>
     <p style="color:#555;font-size:14px">Your next action today:</p>
     <p id="nextAction" style="font-weight:bold;margin-top:6px;color:#0e7a5f">Add a reminder to get started</p>
+    <button class="secondary small" onclick="logout()" style="margin-top:10px">Logout</button>
   </div>
   <div class="stats">
     <div class="stat"><b id="statReminders">0</b><span>Active Reminders</span></div>
@@ -137,145 +140,87 @@ button.small{padding:7px 10px;font-size:13px;width:auto}
 </div>
 
 <script>
-let reminders = JSON.parse(localStorage.getItem('caresync_reminders')||'[]');
-let notes = JSON.parse(localStorage.getItem('caresync_notes')||'[]');
-let appts = JSON.parse(localStorage.getItem('caresync_appts')||'[]');
-let prefs = JSON.parse(localStorage.getItem('caresync_prefs')||'{"inApp":true,"push":false,"email":false}');
-document.getElementById('todayDate').innerText = new Date().toDateString();
-if(!localStorage.getItem('caresync_onboarded')) document.getElementById('onboardModal').style.display='flex';
+const API='https://caresync-backend-f6iz.onrender.com/api';
+let reminders=[];let notes=[];let appts=[];
+let prefs=JSON.parse(localStorage.getItem('caresync_prefs')||'{"inApp":true,"push":false,"email":false}');
+let authMode='register';
+const DAY_TO_FULL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const FULL_TO_DAY={'Monday':'Mon','Tuesday':'Tue','Wednesday':'Wed','Thursday':'Thu','Friday':'Fri','Saturday':'Sat','Sunday':'Sun'};
+document.getElementById('todayDate').innerText=new Date().toDateString();
 applyPrefs();
-function finishOnboard(){
-  if(!document.getElementById('ackCheck').checked) return alert('Please tick the acknowledgement box');
-  const n=document.getElementById('onboardName').value.trim()||'Friend';
-  localStorage.setItem('caresync_name',n); localStorage.setItem('caresync_onboarded','1');
-  document.getElementById('onboardModal').style.display='none'; render();
+function getToken(){return localStorage.getItem('caresync_token')||'';}
+function headers(){return{'Content-Type':'application/json','Authorization':'Bearer '+getToken()};}
+async function api(path,method='GET',body){const res=await fetch(API+path,{method,headers:headers(),body:body?JSON.stringify(body):undefined});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.message||'Request failed');return data;}
+function toggleAuthMode(){authMode=authMode==='register'?'login':'register';document.getElementById('authBtn').innerText=authMode==='register'?'Create Account - Enter CareSync':'Login - Enter CareSync';document.getElementById('authToggle').innerText=authMode==='register'?'Login instead':'Create account instead';}
+async function finishOnboard(){
+if(!document.getElementById('ackCheck').checked)return alert('Please tick the acknowledgement box');
+const name=document.getElementById('onboardName').value.trim();
+const email=document.getElementById('onboardEmail').value.trim();
+const password=document.getElementById('onboardPassword').value;
+if(!email||!password)return alert('Enter email and password');
+if(password.length<8)return alert('Password must be at least 8 characters');
+try{
+if(authMode==='register'){if(!name||name.length<2)return alert('Enter your name');await api('/auth/register','POST',{name,email,password,disclaimerAccepted:true});}
+const login=await api('/auth/login','POST',{email,password});
+localStorage.setItem('caresync_token',login.token);localStorage.setItem('caresync_name',login.user.name);localStorage.setItem('caresync_onboarded','1');
+document.getElementById('onboardModal').style.display='none';await loadAll();render();alert('Welcome, '+login.user.name);
+}catch(e){alert(e.message);}
 }
-function saveAll(){
-  localStorage.setItem('caresync_reminders',JSON.stringify(reminders));
-  localStorage.setItem('caresync_notes',JSON.stringify(notes));
-  localStorage.setItem('caresync_appts',JSON.stringify(appts));
-  localStorage.setItem('caresync_prefs',JSON.stringify(prefs));
+function logout(){localStorage.removeItem('caresync_token');localStorage.removeItem('caresync_onboarded');location.reload();}
+function mapReminder(r){return{id:r._id,name:r.name,time:r.time,days:(r.repeatDays||[]).map(d=>FULL_TO_DAY[d]||d),paused:!!r.isPaused,status:r.isPaused?'Paused':'Pending',doneDates:JSON.parse(localStorage.getItem('done_'+r._id)||'[]')};}
+function mapNote(n){const d=new Date(n.observedAt);return{id:n._id,name:n.title,level:n.severity?String(n.severity):'',note:n.description,date:d.toLocaleDateString(),time:d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};}
+function mapAppt(a){return{id:a._id,title:a.title,date:a.date+'T'+a.time,questions:(a.questions||[]).join('\n')};}
+async function loadAll(){
+if(!getToken()){document.getElementById('onboardModal').style.display='flex';return;}
+try{const[r,o,a]=await Promise.all([api('/reminders'),api('/observations'),api('/appointments')]);reminders=(r.reminders||[]).map(mapReminder);notes=(o.observations||[]).map(mapNote);appts=(a.appointments||[]).map(mapAppt);}catch(e){alert('Could not load data: '+e.message);document.getElementById('onboardModal').style.display='flex';}
 }
-function getDays(){ return [...document.querySelectorAll('#rDays input:checked')].map(c=>c.value); }
-function saveReminder(){
-  const name=document.getElementById('rName').value.trim();
-  const time=document.getElementById('rTime').value;
-  const days=getDays();
-  if(!name) return alert('Enter a reminder name');
-  if(days.length===0) return alert('Select at least one repeat day');
-  const editId=document.getElementById('rEditId').value;
-  if(editId){ reminders=reminders.map(r=>r.id==editId?{...r,name,time,days}:r); }
-  else { reminders.push({id:Date.now(),name,time,days,status:'Pending',paused:false,doneDates:[]}); }
-  saveAll(); cancelEdit(); render(); alert('Reminder saved!');
+function savePrefsLocal(){localStorage.setItem('caresync_prefs',JSON.stringify(prefs));}
+function getDays(){return[...document.querySelectorAll('#rDays input:checked')].map(c=>DAY_TO_FULL[c.value]||c.value);}
+async function saveReminder(){
+const name=document.getElementById('rName').value.trim();const time=document.getElementById('rTime').value;const repeatDays=getDays();
+if(!name)return alert('Enter a reminder name');if(repeatDays.length===0)return alert('Select at least one repeat day');
+const editId=document.getElementById('rEditId').value;
+try{if(editId)await api('/reminders/'+editId,'PUT',{name,time,repeatDays});else await api('/reminders','POST',{name,time,repeatDays});await loadAll();cancelEdit();render();alert('Reminder saved!');}catch(e){alert(e.message);}
 }
-function cancelEdit(){
-  document.getElementById('rEditId').value=''; document.getElementById('rName').value=''; document.getElementById('rBtn').innerText='Save Reminder';
-  document.getElementById('hEditId').value=''; document.getElementById('hNote').value=''; document.getElementById('hBtn').innerText='Save Health Note';
-  document.getElementById('aEditId').value=''; document.getElementById('aTitle').value=''; document.getElementById('aQuestions').value=''; document.getElementById('aBtn').innerText='Save Appointment';
+function cancelEdit(){document.getElementById('rEditId').value='';document.getElementById('rName').value='';document.getElementById('rBtn').innerText='Save Reminder';document.getElementById('hEditId').value='';document.getElementById('hNote').value='';document.getElementById('hBtn').innerText='Save Health Note';document.getElementById('aEditId').value='';document.getElementById('aTitle').value='';document.getElementById('aQuestions').value='';document.getElementById('aBtn').innerText='Save Appointment';}
+function editReminder(id){const r=reminders.find(x=>String(x.id)===String(id));if(!r)return;document.getElementById('rName').value=r.name;document.getElementById('rTime').value=r.time;document.getElementById('rEditId').value=id;document.getElementById('rBtn').innerText='Update Reminder';document.querySelectorAll('#rDays input').forEach(c=>c.checked=r.days.includes(c.value));window.scrollTo({top:300,behavior:'smooth'});}
+async function togglePause(id){const r=reminders.find(x=>String(x.id)===String(id));if(!r)return;try{await api('/reminders/'+id+(r.paused?'/resume':'/pause'),'PATCH');await loadAll();render();}catch(e){alert(e.message);}}
+function markDone(id){const today=new Date().toDateString();let done=JSON.parse(localStorage.getItem('done_'+id)||'[]');if(!done.includes(today))done.push(today);localStorage.setItem('done_'+id,JSON.stringify(done));reminders=reminders.map(r=>String(r.id)===String(id)?{...r,status:'Done',doneDates:done}:r);render();}
+function snooze(id){reminders=reminders.map(r=>String(r.id)===String(id)?{...r,status:'Snoozed'}:r);render();alert('Snoozed.');}
+async function deleteReminder(id){if(!confirm('Delete this reminder permanently?'))return;try{await api('/reminders/'+id,'DELETE');await loadAll();render();}catch(e){alert(e.message);}}
+async function saveHealthNote(){
+const title=document.getElementById('hName').value;const levelVal=document.getElementById('hLevel').value;const severity=levelVal?parseInt(levelVal):null;const description=document.getElementById('hNote').value.trim()||title;const observedAt=new Date().toISOString().slice(0,10);const editId=document.getElementById('hEditId').value;
+try{if(editId)await api('/observations/'+editId,'PUT',{title,description,severity,observedAt});else await api('/observations','POST',{title,description,severity,observedAt});await loadAll();cancelEdit();render();alert('Health note saved!');}catch(e){alert(e.message);}
 }
-function editReminder(id){
-  const r=reminders.find(x=>x.id===id); if(!r)return;
-  document.getElementById('rName').value=r.name; document.getElementById('rTime').value=r.time; document.getElementById('rEditId').value=id; document.getElementById('rBtn').innerText='Update Reminder';
-  document.querySelectorAll('#rDays input').forEach(c=>c.checked=r.days.includes(c.value));
-  window.scrollTo({top:300,behavior:'smooth'});
+function editNote(id){const n=notes.find(x=>String(x.id)===String(id));if(!n)return;document.getElementById('hName').value=n.name;const sel=document.getElementById('hLevel');[...sel.options].forEach(o=>{if(o.value.startsWith(n.level))sel.value=o.value;});document.getElementById('hNote').value=n.note||'';document.getElementById('hEditId').value=id;document.getElementById('hBtn').innerText='Update Note';}
+async function deleteNote(id){if(!confirm('Delete this health note permanently?'))return;try{await api('/observations/'+id,'DELETE');await loadAll();render();}catch(e){alert(e.message);}}
+async function saveAppointment(){
+const title=document.getElementById('aTitle').value.trim();const dt=document.getElementById('aDate').value;const qText=document.getElementById('aQuestions').value.trim();
+if(!title||!dt)return alert('Enter appointment title and date/time');
+const date=dt.slice(0,10);const time=dt.slice(11,16);const questions=qText?qText.split('\n').map(q=>q.replace(/^\d+\.\s*/,'').trim()).filter(Boolean):[];const healthObservations=notes.slice(0,3).map(n=>n.id);const editId=document.getElementById('aEditId').value;
+try{if(editId)await api('/appointments/'+editId,'PUT',{title,date,time,questions,healthObservations});else await api('/appointments','POST',{title,date,time,questions,healthObservations});await loadAll();cancelEdit();render();alert('Appointment saved!');}catch(e){alert(e.message);}
 }
-function togglePause(id){ reminders=reminders.map(r=>r.id===id?{...r,paused:!r.paused}:r); saveAll(); render(); }
-function markDone(id){
-  const today=new Date().toDateString();
-  reminders=reminders.map(r=>{ if(r.id!==id) return r; let done=[...(r.doneDates||[])]; if(!done.includes(today)) done.push(today); return {...r,status:'Done',doneDates:done}; });
-  saveAll(); render();
-}
-function snooze(id){ reminders=reminders.map(r=>r.id===id?{...r,status:'Snoozed'}:r); saveAll(); render(); alert('Snoozed.'); }
-function deleteReminder(id){ if(!confirm('Delete this reminder permanently?'))return; reminders=reminders.filter(r=>r.id!==id); saveAll(); render(); }
-function saveHealthNote(){
-  const name=document.getElementById('hName').value;
-  const level=document.getElementById('hLevel').value;
-  const note=document.getElementById('hNote').value.trim();
-  const editId=document.getElementById('hEditId').value;
-  if(editId){ notes=notes.map(n=>n.id==editId?{...n,name,level,note}:n); }
-  else { notes.unshift({id:Date.now(),name,level,note,date:new Date().toLocaleDateString(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}); }
-  saveAll(); cancelEdit(); render(); alert('Health note saved!');
-}
-function editNote(id){
-  const n=notes.find(x=>x.id===id); if(!n)return;
-  document.getElementById('hName').value=n.name; document.getElementById('hLevel').value=n.level||''; document.getElementById('hNote').value=n.note||''; document.getElementById('hEditId').value=id; document.getElementById('hBtn').innerText='Update Note';
-}
-function deleteNote(id){ if(!confirm('Delete this health note permanently?'))return; notes=notes.filter(n=>n.id!==id); saveAll(); render(); }
-function saveAppointment(){
-  const title=document.getElementById('aTitle').value.trim();
-  const date=document.getElementById('aDate').value;
-  const questions=document.getElementById('aQuestions').value.trim();
-  if(!title||!date) return alert('Enter appointment title and date/time');
-  const editId=document.getElementById('aEditId').value;
-  if(editId){ appts=appts.map(a=>a.id==editId?{...a,title,date,questions}:a); }
-  else { appts.unshift({id:Date.now(),title,date,questions}); }
-  saveAll(); cancelEdit(); render(); alert('Appointment saved!');
-}
-function editAppt(id){
-  const a=appts.find(x=>x.id===id); if(!a)return;
-  document.getElementById('aTitle').value=a.title; document.getElementById('aDate').value=a.date; document.getElementById('aQuestions').value=a.questions||''; document.getElementById('aEditId').value=id; document.getElementById('aBtn').innerText='Update Appointment';
-}
-function deleteAppt(id){ if(!confirm('Delete this appointment permanently?'))return; appts=appts.filter(a=>a.id!==id); saveAll(); render(); }
-function generatePrep(){
-  if(appts.length===0) return alert('Save an appointment first');
-  const a=appts[0];
-  const recent=notes.slice(0,3).map(n=>`- ${n.name} ${n.level?'('+n.level+')':''} on ${n.date} - ${n.note||''}`).join('<br>')||'No recent notes';
-  const el=document.getElementById('prepView');
-  el.innerHTML=`<b>Preparation for: ${a.title}</b><br>${new Date(a.date).toLocaleString()}<br><br><b>Your questions:</b><br>${a.questions||'No questions added yet'}<br><br><b>Recent health notes:</b><br>${recent}<br><br><i>Show this to your healthcare professional.</i>`;
-  el.style.display='block';
-}
-function saveNotifPrefs(){
-  prefs={inApp:document.getElementById('notifInApp').checked,push:document.getElementById('notifPush').checked,email:document.getElementById('notifEmail').checked};
-  saveAll();
-  if(prefs.push && 'Notification' in window){
-    Notification.requestPermission().then(p=>{ document.getElementById('notifMsg').innerText = p==='granted'?'Push permission granted.':'Push permission denied. You can still see reminders in-app.'; });
-    return;
-  }
-  document.getElementById('notifMsg').innerText='Preferences saved.';
-}
-function applyPrefs(){
-  document.getElementById('notifInApp').checked=prefs.inApp!==false;
-  document.getElementById('notifPush').checked=!!prefs.push;
-  document.getElementById('notifEmail').checked=!!prefs.email;
-}
-function deleteAccount(){
-  if(!confirm('This will permanently delete all your data. Continue?'))return;
-  if(!confirm('Are you absolutely sure?'))return;
-  localStorage.clear(); location.reload();
-}
-function exportData(){
-  const txt=`CareSync Summary for ${localStorage.getItem('caresync_name')||'User'}\nReminders: ${reminders.map(r=>r.name+' '+r.time).join(', ')||'None'}\nNotes: ${notes.length}\nAppointments: ${appts.map(a=>a.title).join(', ')||'None'}`;
-  alert(txt); navigator.clipboard?.writeText(txt);
-}
+function editAppt(id){const a=appts.find(x=>String(x.id)===String(id));if(!a)return;document.getElementById('aTitle').value=a.title;document.getElementById('aDate').value=a.date;document.getElementById('aQuestions').value=a.questions||'';document.getElementById('aEditId').value=id;document.getElementById('aBtn').innerText='Update Appointment';}
+async function deleteAppt(id){if(!confirm('Delete this appointment permanently?'))return;try{await api('/appointments/'+id,'DELETE');await loadAll();render();}catch(e){alert(e.message);}}
+function generatePrep(){if(appts.length===0)return alert('Save an appointment first');const a=appts[0];const recent=notes.slice(0,3).map(n=>`- ${n.name} ${n.level?'('+n.level+')':''} on ${n.date} - ${n.note||''}`).join('<br>')||'No recent notes';const el=document.getElementById('prepView');el.innerHTML=`<b>Preparation for: ${a.title}</b><br>${new Date(a.date).toLocaleString()}<br><br><b>Your questions:</b><br>${a.questions||'No questions added yet'}<br><br><b>Recent health notes:</b><br>${recent}<br><br><i>Show this to your healthcare professional.</i>`;el.style.display='block';}
+function saveNotifPrefs(){prefs={inApp:document.getElementById('notifInApp').checked,push:document.getElementById('notifPush').checked,email:document.getElementById('notifEmail').checked};savePrefsLocal();if(prefs.push&&'Notification'in window){Notification.requestPermission().then(p=>{document.getElementById('notifMsg').innerText=p==='granted'?'Push permission granted.':'Push permission denied. You can still see reminders in-app.';});return;}document.getElementById('notifMsg').innerText='Preferences saved.';}
+function applyPrefs(){document.getElementById('notifInApp').checked=prefs.inApp!==false;document.getElementById('notifPush').checked=!!prefs.push;document.getElementById('notifEmail').checked=!!prefs.email;}
+function deleteAccount(){if(!confirm('This will log you out and clear this device. Continue?'))return;logout();}
+function exportData(){const txt=`CareSync Summary for ${localStorage.getItem('caresync_name')||'User'}\nReminders: ${reminders.map(r=>r.name+' '+r.time).join(', ')||'None'}\nNotes: ${notes.length}\nAppointments: ${appts.map(a=>a.title).join(', ')||'None'}`;alert(txt);navigator.clipboard?.writeText(txt);}
 function render(){
-  const name=localStorage.getItem('caresync_name')||'Friend';
-  document.getElementById('userName').innerText=name;
-  document.getElementById('headerUser').innerText=name;
-  const active=reminders.filter(r=>!r.paused);
-  document.getElementById('statReminders').innerText=active.length;
-  const doneWeek=reminders.reduce((s,r)=>s+(r.doneDates?.length||0),0);
-  document.getElementById('statDoneWeek').innerText=doneWeek;
-  document.getElementById('statAppts').innerText=appts.length;
-  const pct=active.length?Math.min(100,Math.round(doneWeek/Math.max(1,active.length)*100)):0;
-  document.getElementById('weekBar').style.width=pct+'%';
-  document.getElementById('weekText').innerText=active.length?`You marked Done ${doneWeek} time(s) this week. Done is app activity, not proof medicine was taken.`:'Add a reminder to see your weekly activity.';
-  const next=active.find(r=>r.status!=='Done');
-  document.getElementById('nextAction').innerText=next?`Next: ${next.name} at ${next.time} on ${next.days.join(', ')}`:(appts[0]?`Next appointment: ${appts[0].title}`:'Add a reminder to get started');
-  document.getElementById('reminderList').innerHTML=reminders.length?reminders.map(r=>{
-    let cls=r.paused?'b-paused':r.status==='Done'?'b-done':r.status==='Snoozed'?'b-snooze':'b-pending';
-    let label=r.paused?'Paused':r.status;
-    return `<div class="item"><b>${r.name}</b> <span class="badge ${cls}">${label}</span><br><small>${r.time} - ${r.days.join(', ')}</small><div class="row"><button class="small" onclick="markDone(${r.id})">Done</button><button class="small secondary" onclick="snooze(${r.id})">Snooze</button><button class="small secondary" onclick="togglePause(${r.id})">${r.paused?'Resume':'Pause'}</button><button class="small secondary" onclick="editReminder(${r.id})">Edit</button><button class="small danger" onclick="deleteReminder(${r.id})">Delete</button></div></div>`
-  }).join(''):'<p style="color:#777">No reminders yet.</p>';
-  document.getElementById('healthList').innerHTML=notes.length?notes.map(n=>`<div class="item"><b>${n.name}</b> ${n.level?`<span class="badge b-pending">${n.level}</span>`:''}<br><small>${n.date} ${n.time} - ${n.note||'No note'}</small><div class="row"><button class="small secondary" onclick="editNote(${n.id})">Edit</button><button class="small danger" onclick="deleteNote(${n.id})">Delete</button></div></div>`).join(''):'<p style="color:#777">No health notes yet.</p>';
-  document.getElementById('apptList').innerHTML=appts.length?appts.map(a=>`<div class="item"><b>${a.title}</b><br><small>${new Date(a.date).toLocaleString()}</small><br><small>${a.questions||'No questions'}</small><div class="row"><button class="small secondary" onclick="editAppt(${a.id})">Edit</button><button class="small danger" onclick="deleteAppt(${a.id})">Delete</button></div></div>`).join(''):'<p style="color:#777">No appointments yet.</p>';
-  let history=[
-    ...notes.map(n=>({type:'Health Note',title:n.name,date:n.date+' '+n.time,detail:n.note})),
-    ...reminders.map(r=>({type:'Reminder',title:r.name,date:r.time,detail:r.days.join(', ')+' - '+r.status})),
-    ...appts.map(a=>({type:'Appointment',title:a.title,date:new Date(a.date).toLocaleString(),detail:a.questions}))
-  ];
-  document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="item"><b>${h.type}: ${h.title}</b><br><small>${h.date} - ${h.detail||''}</small></div>`).join(''):'<p style="color:#777">Your history will appear here.</p>';
+const name=localStorage.getItem('caresync_name')||'Friend';document.getElementById('userName').innerText=name;document.getElementById('headerUser').innerText=name;
+const active=reminders.filter(r=>!r.paused);document.getElementById('statReminders').innerText=active.length;
+const doneWeek=reminders.reduce((s,r)=>s+(r.doneDates?.length||0),0);document.getElementById('statDoneWeek').innerText=doneWeek;document.getElementById('statAppts').innerText=appts.length;
+const pct=active.length?Math.min(100,Math.round(doneWeek/Math.max(1,active.length)*100)):0;document.getElementById('weekBar').style.width=pct+'%';
+document.getElementById('weekText').innerText=active.length?`You marked Done ${doneWeek} time(s) this week. Done is app activity, not proof medicine was taken.`:'Add a reminder to see your weekly activity.';
+const next=active.find(r=>r.status!=='Done');document.getElementById('nextAction').innerText=next?`Next: ${next.name} at ${next.time} on ${next.days.join(', ')}`:(appts[0]?`Next appointment: ${appts[0].title}`:'Add a reminder to get started');
+document.getElementById('reminderList').innerHTML=reminders.length?reminders.map(r=>{let cls=r.paused?'b-paused':r.status==='Done'?'b-done':r.status==='Snoozed'?'b-snooze':'b-pending';let label=r.paused?'Paused':r.status;return `<div class="item"><b>${r.name}</b> <span class="badge ${cls}">${label}</span><br><small>${r.time} - ${r.days.join(', ')}</small><div class="row"><button class="small" onclick="markDone('${r.id}')">Done</button><button class="small secondary" onclick="snooze('${r.id}')">Snooze</button><button class="small secondary" onclick="togglePause('${r.id}')">${r.paused?'Resume':'Pause'}</button><button class="small secondary" onclick="editReminder('${r.id}')">Edit</button><button class="small danger" onclick="deleteReminder('${r.id}')">Delete</button></div></div>`;}).join(''):'<p style="color:#777">No reminders yet.</p>';
+document.getElementById('healthList').innerHTML=notes.length?notes.map(n=>`<div class="item"><b>${n.name}</b> ${n.level?`<span class="badge b-pending">${n.level}</span>`:''}<br><small>${n.date} ${n.time} - ${n.note||'No note'}</small><div class="row"><button class="small secondary" onclick="editNote('${n.id}')">Edit</button><button class="small danger" onclick="deleteNote('${n.id}')">Delete</button></div></div>`).join(''):'<p style="color:#777">No health notes yet.</p>';
+document.getElementById('apptList').innerHTML=appts.length?appts.map(a=>`<div class="item"><b>${a.title}</b><br><small>${new Date(a.date).toLocaleString()}</small><br><small>${a.questions||'No questions'}</small><div class="row"><button class="small secondary" onclick="editAppt('${a.id}')">Edit</button><button class="small danger" onclick="deleteAppt('${a.id}')">Delete</button></div></div>`).join(''):'<p style="color:#777">No appointments yet.</p>';
+let history=[...notes.map(n=>({type:'Health Note',title:n.name,date:n.date+' '+n.time,detail:n.note})),...reminders.map(r=>({type:'Reminder',title:r.name,date:r.time,detail:r.days.join(', ')+' - '+r.status})),...appts.map(a=>({type:'Appointment',title:a.title,date:new Date(a.date).toLocaleString(),detail:a.questions}))];
+document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="item"><b>${h.type}: ${h.title}</b><br><small>${h.date} - ${h.detail||''}</small></div>`).join(''):'<p style="color:#777">Your history will appear here.</p>';
 }
-render();
+if(getToken()){loadAll().then(render);}else{document.getElementById('onboardModal').style.display='flex';render();}
 </script>
 </body>
 </html>
