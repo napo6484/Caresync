@@ -420,8 +420,6 @@ document.getElementById('notifList').innerHTML=html||'<p style="color:#777">No n
 show('scr-notifications');
 }
 setTimeout(()=>{if(getToken()){show('scr-splash');loadAll().then(()=>showTab('home'));}else{show('scr-splash');setTimeout(()=>show('scr-onboard'),1800);}},600);
-</script>
-  <script>
 document.querySelectorAll('.topLogo span').forEach(function(s){s.remove();});
 </script>
 </body>
