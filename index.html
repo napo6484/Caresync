@@ -10,7 +10,9 @@ body{background:#dbeafe;color:#0b2c4a}
 .phone{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fbff;position:relative;overflow:hidden;width:100%}
 .screen{display:none;min-height:100vh;padding:22px 20px 90px}
 .screen.active{display:block}
-.logoHeart{width:92px;height:92px;margin:14px auto 10px;background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.bigLogo{width:190px;max-width:82%;height:auto;display:block;margin:6px auto}
+.topLogo{display:flex;align-items:center;gap:7px;font-weight:bold;color:#067a3a;font-size:17px;margin-bottom:12px}
+.topLogo img{height:46px;width:auto}
 .appName{font-size:30px;font-weight:bold;color:#1293e8;text-align:center}
 .tagline{text-align:center;color:#0b2c4a;font-size:13px;margin-top:4px}
 h2{font-size:24px;margin:14px 0 6px}
@@ -51,7 +53,7 @@ button.sec{background:#eaf4fc;color:#0b2c4a}
 .bigEmoji{font-size:64px;text-align:center;margin:16px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{padding:9px 14px;border-radius:20px;border:1px solid #1293e8;color:#1293e8;background:#fff;cursor:pointer;font-size:13px;font-weight:bold}
-.chip.on{background:#1293e8;color:#1293e8;background:#1293e8;color:#fff}
+.chip.on{background:#1293e8;color:#fff}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vcard{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .vcard b{font-size:20px;color:#1293e8}
@@ -93,14 +95,15 @@ h2{font-size:30px}
 <body>
 <div class="phone">
 
-<div id="scr-splash" class="screen active" style="text-align:center;padding-top:90px">
-<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="appName">Care Sync</div>
+<div id="scr-splash" class="screen active" style="text-align:center;padding-top:60px">
+<img src="logo.png" class="bigLogo" style="width:230px" alt="CareSync logo" onerror="this.style.display='none'">
 <p class="tagline">Track &nbsp;•&nbsp; Remember &nbsp;•&nbsp; Live Healthy</p>
 <p style="margin-top:24px;color:#555">Your Personal Health<br>Management Companion</p>
 <svg class="wave" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0,55 C110,110 290,5 400,55 L400,120 L0,120 Z" fill="#7cc7ff" opacity=".55"/><path d="M0,75 C120,115 280,35 400,75 L400,120 L0,120 Z" fill="#1293e8"/></svg>
 </div>
 
 <div id="scr-onboard" class="screen" style="text-align:center">
+<div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <div class="bigEmoji">👩‍⚕️📱</div><h2>Take Control Of Your Health</h2>
 <p class="sub">Set medication reminders, track your health, and never miss a dose again.</p>
 <p style="margin:16px 0;color:#1293e8">● ● ○</p>
@@ -110,7 +113,7 @@ h2{font-size:30px}
 </div>
 
 <div id="scr-login" class="screen">
-<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="text-align:center">Welcome Back!</h2><p class="sub" style="text-align:center">Sign in to continue</p>
+<img src="logo.png" class="bigLogo" alt="CareSync logo" onerror="this.style.display='none'"><h2 style="text-align:center">Welcome Back!</h2><p class="sub" style="text-align:center">Sign in to continue</p>
 <label>Email Address</label><input id="loginEmail" type="email" placeholder="Enter your email">
 <label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
 <button type="button" class="white small" style="width:auto;margin-top:6px" onclick="togglePass('loginPass',this)">Show password</button>
@@ -123,7 +126,7 @@ h2{font-size:30px}
 </div>
 
 <div id="scr-register" class="screen">
-<div class="logoHeart"><svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84C20 60 8 42 8 28 8 14 19 6 31 6c10 0 17 6 19 12 2-6 9-12 19-12 12 0 23 8 23 22 0 14-12 32-42 56z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="tagline">Track • Remember • Live Healthy</p>
+<img src="logo.png" class="bigLogo" alt="CareSync logo" onerror="this.style.display='none'"><p class="tagline">Track • Remember • Live Healthy</p>
 <h2 style="text-align:center">Create Your Account</h2><p class="sub" style="text-align:center">Join us to start your healthy journey</p>
 <label>Full Name</label><input id="regName" placeholder="Enter your full name">
 <label>Email Address</label><input id="regEmail" type="email" placeholder="Enter your email">
@@ -138,9 +141,9 @@ h2{font-size:30px}
 <p style="text-align:center;margin-top:14px;font-size:14px">Already have an account? <span onclick="show('scr-login')" style="color:#1293e8;font-weight:bold;cursor:pointer">Login</span></p>
 </div>
 
-<div id="scr-forgot" class="screen"><p onclick="show('scr-login')" class="back">&larr;</p><h2>Forgot Password?</h2><p class="sub">Enter your email below and we'll send you a link to reset your password.</p><label>Email Address</label><input id="forgotEmail" type="email" placeholder="Enter your email"><button onclick="alert('Forgot password backend is not ready yet')" style="margin-top:16px">Send Reset Link</button></div>
+<div id="scr-forgot" class="screen"><div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><p onclick="show('scr-login')" class="back">&larr;</p><h2>Forgot Password?</h2><p class="sub">Enter your email below and we'll send you a link to reset your password.</p><label>Email Address</label><input id="forgotEmail" type="email" placeholder="Enter your email"><button onclick="alert('Forgot password backend is not ready yet')" style="margin-top:16px">Send Reset Link</button></div>
 
-<div id="scr-addmed" class="screen"><p onclick="showTab('meds')" class="back">&larr;</p><h2>Add Medication</h2>
+<div id="scr-addmed" class="screen"><div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><p onclick="showTab('meds')" class="back">&larr;</p><h2>Add Medication</h2>
 <label>Medication Name</label><input id="mName" placeholder="e.g. Paracetamol">
 <label>Dosage (Optional)</label><input id="mDose" placeholder="e.g. 500mg">
 <label>Time</label><input id="mTime" type="time" value="08:00">
@@ -150,6 +153,7 @@ h2{font-size:30px}
 <button class="white" onclick="showTab('meds');cancelMedEdit()" style="margin-top:8px">Cancel</button></div>
 
 <div id="scr-symptom" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('home')" class="back">&larr;</p><h2>Symptom Tracker</h2><p class="sub">How are you feeling today? Select your symptoms.</p>
 <label>Title</label><input id="symTitle" placeholder="e.g. Headache, Fatigue (leave blank, we will use selected symptoms)">
 <label>Select Symptoms</label>
@@ -164,6 +168,7 @@ h2{font-size:30px}
 </div>
 
 <div id="scr-symptomsaved" class="screen" style="text-align:center;padding-top:40px">
+<div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <div style="width:92px;height:92px;margin:0 auto;background:#1293e8;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px">✓</div>
 <h2>Symptom Saved!</h2><p class="sub">Your symptom record has been successfully saved.</p>
 <div class="card" style="text-align:left;margin-top:18px"><b>Record Details</b><br><br>
@@ -173,6 +178,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-healthtrack" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('home')" class="back">&larr;</p><h2>Health Tracking</h2><p class="sub">Your health at a glance. Demo vitals, saved on this phone only.</p>
 <div class="grid2" style="margin-top:14px">
 <div class="vcard">❤️<br><b id="htHR">72 bpm</b><br>Heart Rate</div>
@@ -185,6 +191,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-addrecord" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="show('scr-healthtrack')" class="back">&larr;</p><h2>Add Health Record</h2>
 <div class="tabs"><button id="rtVitals" class="on" onclick="recTab('vitals')">Vitals</button><button id="rtActivity" onclick="recTab('activity')">Activity</button><button id="rtOthers" onclick="recTab('others')">Others</button></div>
 <div id="recVitals">
@@ -210,6 +217,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-personal" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('profile')" class="back">&larr;</p><h2>Personal Information</h2>
 <label>Full Name</label><input id="pName">
 <label>Email Address</label><input id="pEmail" readonly>
@@ -218,6 +226,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-notifpref" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('profile')" class="back">&larr;</p><h2>Notification Preferences</h2><p class="sub">Choose how CareSync reminds you. Saved on this phone.</p>
 <div style="margin-top:14px">
 <div class="toggle"><span>Medication Reminders</span><input type="checkbox" checked onchange="savePrefs()"></div>
@@ -228,6 +237,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-account" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('profile')" class="back">&larr;</p><h2>Account Settings</h2><p class="sub">Manage your account.</p>
 <div style="margin-top:14px">
 <div class="menuItem" onclick="show('scr-personal')"><span>👤 Personal Information</span><span>›</span></div>
@@ -239,6 +249,7 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div>
 
 <div id="scr-help" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('profile')" class="back">&larr;</p><h2>Help & Support</h2>
 <div style="font-size:54px;text-align:center;margin:10px 0">🎧</div>
 <p class="sub" style="text-align:center">How can we help you?<br>Find answers to common questions.</p>
@@ -252,12 +263,14 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 </div></div>
 
 <div id="scr-notifications" class="screen">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <p onclick="showTab('home')" class="back">&larr;</p><h2>Notifications</h2>
 <div id="notifList" style="margin-top:12px"></div>
 </div>
 
 <div id="scr-app" class="screen" style="padding:0">
 <div style="padding:20px 20px 0">
+<div class="topLogo"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div>
 <div id="tab-home">
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div><p style="color:#888;font-size:13px" id="todayDate"></p><h2 style="margin:2px 0">Hello, <span id="userName">Friend</span></h2><p class="sub">Stay healthy, stay happy!</p></div>
@@ -302,10 +315,10 @@ Symptoms: <b id="savedSymptoms"></b><br><br>Date: <span id="savedDate"></span><b
 <div id="nav-profile" onclick="showTab('profile')"><span>👤</span>Profile</div>
 </div></div>
 
-<div id="modalReminder" class="modal"><div class="modalBox"><div style="font-size:54px">💊🕐</div><h3>Take your medication now!</h3><p id="popName" style="font-weight:bold;margin:10px 0"></p><p id="popTime" style="color:#666"></p><button onclick="doneFromPopup()" style="margin-top:16px">Mark as Taken</button><button class="white" onclick="snoozeFromPopup()" style="margin-top:8px">Snooze (30 min)</button><p style="font-size:12px;color:#888;margin-top:10px">Staying on schedule helps you stay healthy.</p></div></div>
-<div id="modalTaken" class="modal"><div class="modalBox"><div style="font-size:64px;color:#2e7d32">✓</div><h3>Medication Taken!</h3><p class="sub">Great! You've marked your medication as taken.</p><button onclick="closeModal('modalTaken');showTab('meds')" style="margin-top:16px">Continue</button></div></div>
-<div id="modalSnoozed" class="modal"><div class="modalBox"><div style="font-size:54px">⏰</div><h3>Reminder Snoozed!</h3><p class="sub">You'll be reminded again in 30 minutes.</p><button onclick="closeModal('modalSnoozed')" style="margin-top:16px">Ok</button></div></div>
-<div id="modalLogout" class="modal"><div class="modalBox"><div style="font-size:48px;color:#d32f2f">↩</div><h3>Log Out</h3><p class="sub">Are you sure you want to log out of CareSync?</p><button onclick="doLogout()" style="background:#d32f2f;margin-top:16px">Yes, Log Out</button><button class="white" onclick="closeModal('modalLogout')" style="margin-top:8px">Cancel</button></div></div>
+<div id="modalReminder" class="modal"><div class="modalBox"><div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><div style="font-size:54px">💊🕐</div><h3>Take your medication now!</h3><p id="popName" style="font-weight:bold;margin:10px 0"></p><p id="popTime" style="color:#666"></p><button onclick="doneFromPopup()" style="margin-top:16px">Mark as Taken</button><button class="white" onclick="snoozeFromPopup()" style="margin-top:8px">Snooze (30 min)</button><p style="font-size:12px;color:#888;margin-top:10px">Staying on schedule helps you stay healthy.</p></div></div>
+<div id="modalTaken" class="modal"><div class="modalBox"><div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><div style="font-size:64px;color:#2e7d32">✓</div><h3>Medication Taken!</h3><p class="sub">Great! You've marked your medication as taken.</p><button onclick="closeModal('modalTaken');showTab('meds')" style="margin-top:16px">Continue</button></div></div>
+<div id="modalSnoozed" class="modal"><div class="modalBox"><div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><div style="font-size:54px">⏰</div><h3>Reminder Snoozed!</h3><p class="sub">You'll be reminded again in 30 minutes.</p><button onclick="closeModal('modalSnoozed')" style="margin-top:16px">Ok</button></div></div>
+<div id="modalLogout" class="modal"><div class="modalBox"><div class="topLogo" style="justify-content:center"><img src="logo.png" alt="CareSync" onerror="this.style.display='none'"><span>CareSync</span></div><div style="font-size:48px;color:#d32f2f">↩</div><h3>Log Out</h3><p class="sub">Are you sure you want to log out of CareSync?</p><button onclick="doLogout()" style="background:#d32f2f;margin-top:16px">Yes, Log Out</button><button class="white" onclick="closeModal('modalLogout')" style="margin-top:8px">Cancel</button></div></div>
 
 <div id="toastBanner" onclick="hideBanner()"></div>
 </div>
