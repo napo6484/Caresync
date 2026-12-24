@@ -391,5 +391,10 @@ show('scr-notifications');
 }
 setTimeout(()=>{if(getToken()){show('scr-splash');loadAll().then(()=>showTab('home'));}else{show('scr-splash');setTimeout(()=>show('scr-onboard'),1800);}},600);
 </script>
+  <script>
+document.querySelectorAll('.logoHeart').forEach(function(el){
+el.innerHTML = '<svg viewBox="0 0 100 100" width="72" height="72"><path d="M50 84 C20 60 8 42 8 28 C8 14 19 6 31 6 C41 6 48 12 50 18 C52 12 59 6 69 6 C81 6 92 14 92 28 C92 42 80 60 50 84 Z" fill="#1293e8"/><polyline points="18,42 38,42 44,30 52,54 58,42 82,42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+});
+</script>
 </body>
 </html>
