@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CareSync</title>
-<style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#dbeafe;color:#0b2c4a}
-.phone{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fbff;position:relative;overflow:hidden}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:#f8fbff;position:relative;overflow:hidden;width:100%}
 .screen{display:none;min-height:100vh;padding:22px 20px 90px}
 .screen.active{display:block}
 .logoHeart{width:92px;height:92px;margin:14px auto 10px;background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -58,7 +57,43 @@ button.sec{background:#eaf4fc;color:#0b2c4a}
 .back{cursor:pointer;font-size:20px}
 .toggle{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;border-radius:12px;margin-bottom:10px}
 .toggle input{width:auto;transform:scale(1.4)}
-</style>
+img{max-width:100%;height:auto}
+
+/* Tablet */
+@media (min-width:640px){
+.phone{max-width:720px;box-shadow:0 0 30px rgba(0,0,0,.12)}
+.bottomNav{max-width:720px}
+#medList,#histMeds,#histSymptoms,#histActivities,#notifList,#recordList{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#medList .item,#histMeds .item,#histSymptoms .item,#histActivities .item,#notifList .item,#recordList .item{margin-bottom:0}
+.quick{font-size:14px}
+.quick span{font-size:30px}
+}
+
+/* Desktop */
+@media (min-width:900px){
+body{background:#bfdbfe}
+.phone{max-width:1100px}
+.screen{padding:32px 40px 110px}
+.bottomNav{width:auto;max-width:none;bottom:18px;border:1px solid #dbeafe;border-radius:999px;padding:12px 30px;gap:34px;box-shadow:0 8px 30px rgba(11,44,74,.18)}
+.bottomNav div{min-width:76px}
+.bottomNav span{font-size:24px}
+#tab-home,#tab-meds,#tab-history,#tab-profile{max-width:960px;margin:0 auto}
+#scr-login,#scr-register,#scr-forgot,#scr-addmed,#scr-symptom,#scr-addrecord,#scr-personal,#scr-notifpref,#scr-account,#scr-help,#scr-notifications,#scr-healthtrack{max-width:640px;margin:0 auto;width:100%}
+#scr-splash,#scr-onboard,#scr-symptomsaved{max-width:640px;margin:0 auto;width:100%}
+#medList,#histMeds,#histSymptoms,#histActivities,#notifList,#recordList{grid-template-columns:1fr 1fr 1fr}
+.grid2{grid-template-columns:repeat(4,1fr)}
+.vcard b{font-size:24px}
+.vital b{font-size:20px}
+.quick{gap:16px}
+.quick div{padding:20px 8px}
+h2{font-size:30px}
+.modalBox{max-width:460px}
+}
+
+/* Large desktop */
+@media (min-width:1200px){
+.phone{max-width:1200px}
+}
 </head>
 <body>
 <div class="phone">
